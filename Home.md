@@ -6,3 +6,4 @@ This wiki is a source of documentation for developers and users who are working 
 ### Quick navigation
 * [CRAN Documentation](http://cran.r-project.org/web/packages/MTurkR/MTurkR.pdf)
 * [Tutorials](https://github.com/leeper/MTurkR/wiki/Tutorials)
+* [Wizard Documentation (Text Based)](https://github.com/leeper/MTurkR/wiki/Wizard-Text-Based)
