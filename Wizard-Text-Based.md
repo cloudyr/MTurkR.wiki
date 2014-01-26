@@ -9,6 +9,7 @@ This is an introduction to the [MTurkR] Simple Wizard, all of these screenshots 
 * [Introduction to the Simple Wizard]
  * [Check Account Balance]
  * [Contacting Workers]
+ * [Requester Statistics]
 
 
 ### Getting Started with MTurkR
@@ -66,10 +67,29 @@ There are a few steps you'll need to complete before you start working with MTur
 ![](http://www.kylehamilton.com/files/mturkR/10.png)
 * This is what the message looks like to your workers.
  
+***
+
+####Option 15: Requester Statistics
+* Requester Statistics will show you some basic infomation about your requester account.
+* You can filter your requester statistics based on time
+ * One Day
+ * Last Seven Days
+ * Last Thirty Days
+ * Lifetime of the account
+* This command will return 23 statistics for your account, here is a short list of the sort of data you'll find with this option.
+ * Number of Assignments you have running on MTurk (Line 1).
+ * Number of HITs you've rejected (Line 5).
+ * Number of HITs that have been returned by workers (Line 6).
+ * How much money you've paid to workers in US dollars (Line 14).
+ * How much money you've paid to workers **and** Amazon (Line 18).
+ * How much money Amazon is holding for uncompleted HITs (Line 23).
+
+![](http://www.kylehamilton.com/files/mturkR/1-2.png)
+
 
 [Getting Stated]:https://github.com/leeper/MTurkR/wiki/Wizard-Text-Based#wiki-getting-started-with-mturkr
 [Introduction to the Simple Wizard]:https://github.com/leeper/MTurkR/wiki/Wizard-Text-Based#wiki-introduction-to-the-simple-wizard-text-based-1
 [Check Account Balance]:https://github.com/leeper/MTurkR/wiki/Wizard-Text-Based#wiki-option-1-check-account-balance
 [Contacting Workers]:https://github.com/leeper/MTurkR/wiki/Wizard-Text-Based#wiki-option-11-contacting-workers
 [MTurkR]:http://thomasleeper.com/MTurkR/
-    
+[Requester Statistics]:https://github.com/leeper/MTurkR/wiki/Wizard-Text-Based#wiki-option-15-requester-statistics
