@@ -1,4 +1,15 @@
-### Introduction to the Simple Wizard (Text Based)
+Introduction to the Simple Wizard (Text Based)
+=========
+This is an introduction to the [MTurkR] Simple Wizard, all of these screenshots were taken in Rstudio using MTurkR v0.4
+
+
+
+**Table of Contents**
+* [Getting Stated]
+* [Introduction to the Simple Wizard]
+ * [Check Account Balance]
+ * [Contacting Workers]
+
 
 ### Getting Started with MTurkR
 There are a few steps you'll need to complete before you start working with MTurkR, after getting your AWS security credentials you'll be able to start working with MTurkR. All screenshots in this tutorial were taken in RStudio.
@@ -36,14 +47,13 @@ There are a few steps you'll need to complete before you start working with MTur
 * Copy and paste your AWS Access Key ID and the Secret Access Key, then this menu should pop up
 
 ***
-**Option 1: Check Account Balance**
-
+####Option 1: Check Account Balance 
 ![](http://www.kylehamilton.com/files/mturkR/1-1.png)
 * This command will allow you to see how much money is left in your MTurk account, this will only show how much you have in your requester account and will not count any money you've earned doing HIT's.
 
 ***
 
-**Option 11: Contacting Workers**
+####Option 11: Contacting Workers  
 * All of your workers on MTurk are anonymous and have ID numbers.
 * If you are sending messages to multiple workers you can just copy and paste their worker ID numbers from excel right into R and it’ll send it to them.
 
@@ -56,3 +66,10 @@ There are a few steps you'll need to complete before you start working with MTur
 ![](http://www.kylehamilton.com/files/mturkR/10.png)
 * This is what the message looks like to your workers.
  
+
+[Getting Stated]:https://github.com/leeper/MTurkR/wiki/Wizard-Text-Based#wiki-getting-started-with-mturkr
+[Introduction to the Simple Wizard]:https://github.com/leeper/MTurkR/wiki/Wizard-Text-Based#wiki-introduction-to-the-simple-wizard-text-based-1
+[Check Account Balance]:
+[Contacting Workers]:
+[MTurkR]:http://thomasleeper.com/MTurkR/
+    
