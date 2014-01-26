@@ -69,7 +69,7 @@ There are a few steps you'll need to complete before you start working with MTur
 
 [Getting Stated]:https://github.com/leeper/MTurkR/wiki/Wizard-Text-Based#wiki-getting-started-with-mturkr
 [Introduction to the Simple Wizard]:https://github.com/leeper/MTurkR/wiki/Wizard-Text-Based#wiki-introduction-to-the-simple-wizard-text-based-1
-[Check Account Balance]:
-[Contacting Workers]:
+[Check Account Balance]:https://github.com/leeper/MTurkR/wiki/Wizard-Text-Based#wiki-option-1-check-account-balance
+[Contacting Workers]:https://github.com/leeper/MTurkR/wiki/Wizard-Text-Based#wiki-option-11-contacting-workers
 [MTurkR]:http://thomasleeper.com/MTurkR/
     
