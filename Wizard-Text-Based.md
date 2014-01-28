@@ -70,7 +70,7 @@ There are a few steps you'll need to complete before you start working with MTur
 ***
 
 ####Option 15: Requester Statistics
-* Requester Statistics will show you some basic infomation about your requester account.
+* Requester Statistics will show you some basic information about your requester account.
 * You can filter your requester statistics based on time
  * One Day
  * Last Seven Days
