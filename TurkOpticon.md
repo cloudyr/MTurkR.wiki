@@ -1,4 +1,4 @@
-# Turkopticon #
+# Access your TurkOpticon Reviewer ratings from R #
 
 While MTurk provides a number of features for requesters to manage workers (statistics, qualifications, blocks, etc.), the worker-facing application offers little to help workers decide for whom to work. This can be good for new requesters, so that workers do not unfairly avoid their tasks, but it can also be exploitative for at least two reasons. First, without a way to track requesters, workers can be persistently burned by requesters who unfairly reject their work, misrepresent the amount of effort required to complete a HIT, or simply pay too little. Second, requesters are able to change their display name easily, so that workers can be misguided into believing that a requester is new when in fact they have simply changed their worker-facing identity.
 
