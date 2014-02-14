@@ -10,3 +10,8 @@ This wiki is a source of documentation for developers and users who are working 
 * [Check your TurkOpticon reviewer ratings from R](Turkopticon)
 * [Mimic batch features of Requester UI](Batches)
 * [Creating Qualifications and AnswerKeys](Qualifications)
+
+### Other off-site code examples
+
+* Examples in an introductory article: "[Crowdsourcing with R and the MTurk API](http://polmeth.wustl.edu/methodologist/tpm_v20_n2.pdf)" in *The Political Methodologist* 20(1):2-7.
+* Examples from a blog post by Solomon Messing: "[Streamline Your Mechanical Turk Workflow with MTurkR](http://solomonmessing.wordpress.com/2013/06/24/streamline-your-mechanical-turk-workflow-with-mturkr/)
