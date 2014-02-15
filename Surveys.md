@@ -27,6 +27,18 @@ The HTML can be setup using the "Survey Link" project example or by simply creat
 
 The link redirects the worker to the survey in a new window or tab. When they've completed the survey, the survey tool should provide a code that they can copy and paste into the form field.
 
+The easiest way to setup this HIT is to create the survey link page in the Requester User Interface and then pull the **HITLayoutId** for that setup (the code can be retrieved by clicking on a project name on [this page](https://requester.mturk.com/create/projects)). That code can then be used directly and simply in MTurkR:
+
+```
+newhittype <- 
+RegisterHITType(title="10 Question Survey",
+                description="Complete a 10-question survey about news coverage and your opinions",
+                reward=".20", 
+                duration=seconds(hours=1), 
+                keywords="survey, questionnaire, politics")
+CreateHIT(hit.type=newhittype,
+          hitlayoutid="23ZGOOGQSCM61T1H5H9U0U00OQWFFU")
+```
 
 
 
@@ -34,11 +46,62 @@ The link redirects the worker to the survey in a new window or tab. When they've
 
 The link and code method is easiest to setup, but invites problems with workers entering fake codes, workers completing the survey but not entering the code (and thus not getting paid), and other human error possibilities. By contrast, the ExternalQuestion method provides a seamless link between the MTurk interface and an off-site tool. Instead of showing the worker an HTML page with a link, configuring an ExternalQuestion actually shows the worker the survey directly inside an `<iframe>` in the MTurk interface. This eliminates the need for the requester to create codes and for workers to copy them. But, it requires a somewhat sophisticated survey tool (e.g., Qualtrics) that can handle redirecting the worker back to the ExternalQuestion submit URL for their assignment.
 
+The submit URL has to take the form of:
+
+```
+https://www.mturk.com/mturk/externalSubmit?assignmentId=workerspecificassignmentid&foo=bar
+```
+
+The `foo=bar` part is required by MTurk (it requires the assignmentId and at least one other field).
+
+Note: The above link is for the live server. For testing in the requester sandbox, the base URL is:
+
+```
+https://workersandbox.mturk.com/mturk/externalSubmit
+```
+
+Creating the HIT is quite simple. It simply requires registering a HITType, building the ExternalQuestion structure (in which you can specify the height of the `<iframe>` in pixels), and using it in `CreateHIT`:
+
+```
+newhittype <- 
+RegisterHITType(title="10 Question Survey",
+                description="Complete a 10-question survey about news coverage and your opinions",
+                reward=".20", 
+                duration=seconds(hours=1), 
+                keywords="survey, questionnaire, politics")
+eq <- GenerateExternalQuestion(url="http://www.example.com/myhit.html",frame.height="400")
+CreateHIT(hit.type=newhittype, question=eq$string)
+```
+
+
+
 ## Survey Software Tips ##
 
 Below are some tips for using different online survey tools with MTurk.
 
 ### Qualtrics ###
 
+Qualtrics is a power survey (and experimental) tool and I highly recommend it over free alternatives if using MTurk for any kind of large project. Of course, its features are pricey and it is not reasonable to buy an individual license. Institutional subscriptions, however, are relatively affordable.
+
+Qualtrics can be used with either the "link and code" method or the ExternalQuestion method, but the ExternalQuestion method will provide the most seamless experience for the worker.
+
+This requires:
+
+1. Create the Qualtrics survey
+2. Setup the Qualtrics survey to extract and embed URL parameters (see [documentation](http://qualtrics.com/university/researchsuite/advanced-building/survey-flow/embedded-data/))
+3. Setup the Qualtrics survey to redirect to the [ExternalQuestion submit URL](http://docs.aws.amazon.com/AWSMechTurk/latest/AWSMturkAPI/ApiReference_ExternalQuestionArticle.html#ApiReference_ExternalQuestionArticle-the-external-form), using the `assignmentId` (the embedded data field) and at least one other survey field. [See documentation](http://qualtrics.com/university/researchsuite/basic-building/basic-survey-options/survey-termination/).
+4. Create an ExternalQuestion HIT via MTurkR using the survey link from Qualtrics
+
+[This tutorial](http://michiza.com/blog/qualtrics#.Uv-4rlL3Xy0) is a nice demonstration of (some of) this workflow.
+
 ### Survey Monkey ###
+
+It is not possible to use the ExternalQuestion with Survey Monkey because it is not capable of redirecting the worker to a custom URL, but even basic Survey Monkey plans allow you to pass a "custom data field" that can be used to match completions in MTurk to survey responses. With platinum and enterprise plans, multiple fields can be sent from MTurk into the survey instrument (e.g., to track assignmentId, workerId, hitId, and possibly other variables).
+
+The use of the custom data field is described here: http://help.surveymonkey.com/articles/en_US/kb/Can-I-pass-a-unique-ID-through-the-link-and-then-through-a-redirect-URL
+
+The use of more advanced custom variables is described here: http://help.surveymonkey.com/articles/en_US/kb/What-are-custom-variables-and-how-do-I-use-them
+
+
+In short, the survey link can extract the workerId (or assignmentId) from an MTurk assignment and pass that as a custom field. The HTML and JavaScript necessary to do this is shown in detail here: https://github.com/leeper/MTurkR/blob/gh-pages/javascript/mturk-urlpipe.html. This code example also prevents workers from seeing the link until they have accepted the HIT.
 
