@@ -18,3 +18,17 @@ This wiki is a source of documentation for developers and users who are working 
 * [CRAN Documentation](http://cran.r-project.org/web/packages/MTurkR/MTurkR.pdf)
 * Examples in an introductory article: "[Crowdsourcing with R and the MTurk API](http://polmeth.wustl.edu/methodologist/tpm_v20_n2.pdf)" in *The Political Methodologist* 20(1):2-7.
 * Examples from a blog post by Solomon Messing: "[Streamline Your Mechanical Turk Workflow with MTurkR](http://solomonmessing.wordpress.com/2013/06/24/streamline-your-mechanical-turk-workflow-with-mturkr/)
+
+## Places to get help with MTurk
+
+---
+## Getting Help ##
+
+* The [Amazon Mechanical Turk Blog](http://mechanicalturk.typepad.com/)
+* For help from workers or to advertise HITs/recruit workers, visit:
+  * [MTurk Forum](http://mturkforum.com/)
+  * [TurkerNation](http://www.turkernation.com/)
+  * [The MTurk subreddit](http://www.reddit.com/r/mturk) or [Hits Worth Turking For](http://www.reddit.com/r/HITsWorthTurkingFor/)
+* For feedback on you and your HITs from workers, visit [TurkOpticon](http://turkopticon.differenceengines.com/) or [retrieve your reviews directly in R](TurkOpticon).
+* Post your question on [Stack Exchange](http://stackoverflow.com/questions/tagged/mechanicalturk+r) or the [AWS Developer Forum](https://forums.aws.amazon.com/forum.jspa?forumID=11)
+* Comments, feedback, bug reports, and suggestions on MTurkR are welcome [via email](mailto:thosjleeper@gmail.com?subject=MTurkR) and [on GitHub](https://github.com/leeper/MTurkR/issues)
