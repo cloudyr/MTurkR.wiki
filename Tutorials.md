@@ -1,3 +1,3 @@
 * Introduction
-* Messaging Workers
-* Assigning Qualifications 
+* [Messaging Workers](ContactWorkers)
+* [Assigning Qualifications](Qualifications)
