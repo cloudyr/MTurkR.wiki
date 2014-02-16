@@ -4,6 +4,7 @@ This wiki is a source of documentation for developers and users who are working 
 
 ## Quick navigation
 * [Tutorials](Tutorials)
+  * [Creating HITs](HITs)
   * [Creating Qualifications and AnswerKeys](Qualifications)
   * [Contacting Workers](ContactWorkers)
 * Interactive Wizard Documentation
