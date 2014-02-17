@@ -20,10 +20,7 @@ This wiki is a source of documentation for developers and users who are working 
 * Examples in an introductory article: "[Crowdsourcing with R and the MTurk API](http://polmeth.wustl.edu/methodologist/tpm_v20_n2.pdf)" in *The Political Methodologist* 20(1):2-7.
 * Examples from a blog post by Solomon Messing: "[Streamline Your Mechanical Turk Workflow with MTurkR](http://solomonmessing.wordpress.com/2013/06/24/streamline-your-mechanical-turk-workflow-with-mturkr/)
 
-## Places to get help with MTurk
-
----
-## Getting Help ##
+## Places to get help with MTurk ##
 
 * The [Amazon Mechanical Turk Blog](http://mechanicalturk.typepad.com/)
 * For help from workers or to advertise HITs/recruit workers, visit:
