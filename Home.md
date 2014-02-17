@@ -8,6 +8,7 @@ This wiki is a source of documentation for developers and users who are working 
   * [Creating Qualifications and AnswerKeys](Qualifications)
   * [Contacting Workers](ContactWorkers)
   * [Automatic scoring with HIT and Assignment Review Policies](Review Policies)
+  * Requester statistics and worker statistics
 * Interactive Wizard Documentation
   * [Graphical Wizard](Wizard-Graphical)
   * [Simple Text Based Wizard](Wizard-Text-Based)
