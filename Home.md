@@ -3,10 +3,11 @@ Welcome to **MTurkR** - the open-source R Package which provides access to the A
 This wiki is a source of documentation for developers and users who are working with (or contributing to) the MTurkR project.
 
 ## Quick navigation
-* [Tutorials](Tutorials)
+* Tutorials
   * [Creating HITs](HITs)
   * [Creating Qualifications and AnswerKeys](Qualifications)
   * [Contacting Workers](ContactWorkers)
+  * [Automatic scoring with HIT and Assignment Review Policies](Review Policies)
 * Interactive Wizard Documentation
   * [Graphical Wizard](Wizard-Graphical)
   * [Simple Text Based Wizard](Wizard-Text-Based)
