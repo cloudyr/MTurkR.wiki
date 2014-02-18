@@ -1,4 +1,6 @@
-This page contains example code for how to create MTurk QualificationTypes that contain a Qualification Test and, optionally, an AnswerKey to automatically score the test and assign the worker a Qualification Score:
+This page contains example code for how to create MTurk QualificationTypes that contain a Qualification Test and, optionally, an AnswerKey to automatically score the test and assign the worker a Qualification Score. 
+
+In this example, workers have to meet a minimum score on the Qualification Test to gain the Qualification. Another use of Qualification Tests is to pre-screen workers (e.g., by demographics) in order to filter them into different HITs. [That use case is described here.](Qualification-Tests-for-Worker-Pre-Screening)
 
 ```
 library("MTurkR")
