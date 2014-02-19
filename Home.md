@@ -27,10 +27,17 @@ This wiki is a source of documentation for developers and users who are working 
 ## Places to get help with MTurk ##
 
 * The [Amazon Mechanical Turk Blog](http://mechanicalturk.typepad.com/)
+
 * For help from workers or to advertise HITs/recruit workers, visit:
   * [MTurk Forum](http://mturkforum.com/)
   * [TurkerNation](http://www.turkernation.com/)
   * [The MTurk subreddit](http://www.reddit.com/r/mturk) or [Hits Worth Turking For](http://www.reddit.com/r/HITsWorthTurkingFor/)
+  * [mturkgrind](http://www.mturkgrind.com/forum.php) and [its associated subreddit](http://www.reddit.com/r/mturkgrind/)
+
+* What are workers talking about? Check out [mTurk Lingo](http://mturklingo.com/), the urban dictionary for MTurk.
+
 * For feedback on you and your HITs from workers, visit [TurkOpticon](http://turkopticon.differenceengines.com/) or [retrieve your reviews directly in R](TurkOpticon).
+
 * Post your question on [Stack Exchange](http://stackoverflow.com/questions/tagged/mechanicalturk+r) or the [AWS Developer Forum](https://forums.aws.amazon.com/forum.jspa?forumID=11)
-* Comments, feedback, bug reports, and suggestions on MTurkR are welcome [via email](mailto:thosjleeper@gmail.com?subject=MTurkR) and [on GitHub](https://github.com/leeper/MTurkR/issues)
+
+Comments, feedback, bug reports, and suggestions on MTurkR are welcome [via email](mailto:thosjleeper@gmail.com?subject=MTurkR) and [on GitHub](https://github.com/leeper/MTurkR/issues)
