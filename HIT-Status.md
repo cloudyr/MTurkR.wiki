@@ -26,14 +26,14 @@ certain events related to your HITs or Qualifications occurred.
 
 Specific event information is shown below:
 
-    Event Type: HITReviewable
-    Event Time: 2014-02-23T21:37:57Z
+    Event Type: HITExpired
+    Event Time: 2014-02-23T21:37:58Z
     HIT Type ID: 09876543210987654321
     HIT ID: 12345678901234567890
     Assignment ID: 1234567890123456789012345678901234567890
 
-    Event Type: HITReviewable
-    Event Time: 2014-02-23T21:37:57Z
+    Event Type: HITExpired
+    Event Time: 2014-02-23T21:37:58Z
     HIT Type ID: 09876543210987654321
     HIT ID: 12345678901234567890
     Assignment ID: 1234567890123456789012345678900987654321
