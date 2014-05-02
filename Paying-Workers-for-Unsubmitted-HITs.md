@@ -27,6 +27,7 @@ CreateHIT(title="Temporary HIT for A12345EXAMPLE",
           description="Temporary HIT for A12345EXAMPLE",
           reward=".10", # reward should be same as original HIT
           duration=seconds(hours=1),
+          expiration=seconds(days=3),
           keywords="technical error",
           auto.approval.delay = '1', # one second delay in autoapproval
           qual.req = qr, # attach new QualificationRequirement data structure
