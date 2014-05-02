@@ -5,6 +5,7 @@ Generally, workers will contact the requester in these situations. If they don't
 * If the worker has *not* worked for you before, or you do not have a record of a previous `AssignmentId` for that worker, you'll need to create a new assignment for them to complete. The remainder of this tutorial walks through how to do that.
 
 The process for creating a worker-specific HIT is as follows:
+
 1. Create a new QualificationType using `CreateQualificationType`. You must specify the `name`, `description`, and `status` arguments. Good practice is to name the qualification after the worker (use their `WorkerId`) and then describe the QualificationType as a temporary worker-specific qualification. Set the `status` to `"Active"`. A complete example would be:
 2. Assign the QualificationType to the Worker using `AssignQualification`.
 3. Generate a QualificationRequirement data structure using `GenerateQualificationRequirement`.
