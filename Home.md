@@ -12,6 +12,8 @@ This wiki is a source of documentation for developers and users who are working 
   * [Automatic scoring with HIT and Assignment Review Policies](Review Policies)
   * [Checking the status of your HITs](HIT Status)
   * [Requester statistics and worker statistics](Statistics)
+* Addressing common issues
+  * [Paying Workers for Unsubmitted HITs](Paying-Workers-for-Unsubmitted-HITs)
 * Interactive Wizard Documentation
   * [Graphical Wizard](Wizard-Graphical)
   * [Simple Text Based Wizard](Wizard-Text-Based)
