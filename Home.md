@@ -13,6 +13,7 @@ This wiki is a source of documentation for developers and users who are working 
   * [Checking the status of your HITs](HIT Status)
   * [Requester statistics and worker statistics](Statistics)
 * Addressing common issues
+  * [Reversing A Rejected Assignment](Reversing-A-Rejected-Assignment)
   * [Paying Workers for Unsubmitted HITs](Paying-Workers-for-Unsubmitted-HITs)
 * Interactive Wizard Documentation
   * [Graphical Wizard](Wizard-Graphical)
