@@ -15,10 +15,10 @@ This wiki is a source of documentation for developers and users who are working 
 * Addressing common issues
   * [Reversing A Rejected Assignment](Reversing-A-Rejected-Assignment)
   * [Paying Workers for Unsubmitted HITs](Paying-Workers-for-Unsubmitted-HITs)
+  * [Connecting MTurk to off-site survey tools](Surveys)
 * Interactive Wizard Documentation
   * [Graphical Wizard](Wizard-Graphical)
   * [Simple Text Based Wizard](Wizard-Text-Based)
-* [Connecting MTurk to off-site survey tools](Surveys)
 * [Mimic batch features of Requester UI](Batches)
 * [Check your TurkOpticon reviewer ratings from R](Turkopticon)
 
