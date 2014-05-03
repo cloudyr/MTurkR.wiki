@@ -88,20 +88,35 @@ Qualtrics can be used with either the "link and code" method or the ExternalQues
 This requires:
 
 1. Create the Qualtrics survey
-2. Setup the Qualtrics survey to extract and embed URL parameters (see [documentation](http://qualtrics.com/university/researchsuite/advanced-building/survey-flow/embedded-data/))
-3. Setup the Qualtrics survey to redirect to the [ExternalQuestion submit URL](http://docs.aws.amazon.com/AWSMechTurk/latest/AWSMturkAPI/ApiReference_ExternalQuestionArticle.html#ApiReference_ExternalQuestionArticle-the-external-form), using the `assignmentId` (the embedded data field) and at least one other survey field. [See documentation](http://qualtrics.com/university/researchsuite/basic-building/basic-survey-options/survey-termination/).
-4. Create an ExternalQuestion HIT via MTurkR using the survey link from Qualtrics
+2. Setup the Qualtrics survey to extract embedded URL parameters (see [documentation](http://qualtrics.com/university/researchsuite/advanced-building/survey-flow/embedded-data/)), which MTurk will attach to the Qualtrics survey link. You need to extract the `assignmentId` field. It is also helpful to extract the `workerId` field to embed it in the survey dataset as a unique identifier for each respondent.
+3. Setup the Qualtrics survey to redirect (at completion) to the [ExternalQuestion submit URL](http://docs.aws.amazon.com/AWSMechTurk/latest/AWSMturkAPI/ApiReference_ExternalQuestionArticle.html#ApiReference_ExternalQuestionArticle-the-external-form), using the `assignmentId` (the embedded data field) and at least one other survey field. [See documentation](http://qualtrics.com/university/researchsuite/basic-building/basic-survey-options/survey-termination/).
+4. Create an ExternalQuestion HIT via MTurkR using the survey link from Qualtrics, as above.
 
 [This tutorial](http://michiza.com/blog/qualtrics#.Uv-4rlL3Xy0) is a nice demonstration of (some of) this workflow.
 
 ### Survey Monkey ###
 
-It is not possible to use the ExternalQuestion with Survey Monkey because it is not capable of redirecting the worker to a custom URL, but even basic Survey Monkey plans allow you to pass a "custom data field" that can be used to match completions in MTurk to survey responses. With platinum and enterprise plans, multiple fields can be sent from MTurk into the survey instrument (e.g., to track assignmentId, workerId, hitId, and possibly other variables).
+It is not possible to use the ExternalQuestion with Survey Monkey because it is not capable of redirecting the worker to a custom URL, but even basic Survey Monkey plans allow you to pass a "custom data field" that can be used to match completions in MTurk to survey responses. With platinum and enterprise plans, multiple fields can be sent from MTurk into the survey instrument (e.g., to track `assignmentId`, `workerId`, `hitId`, and possibly other variables such as randomized content shown to the worker in the MTurk HIT interface).
 
-The use of the custom data field is described here: http://help.surveymonkey.com/articles/en_US/kb/Can-I-pass-a-unique-ID-through-the-link-and-then-through-a-redirect-URL
+The use of the custom data field is [described in the Survey Monkey documentation here](http://help.surveymonkey.com/articles/en_US/kb/Can-I-pass-a-unique-ID-through-the-link-and-then-through-a-redirect-URL) and the use of more advanced custom variables for platinum accounts [is described here](http://help.surveymonkey.com/articles/en_US/kb/What-are-custom-variables-and-how-do-I-use-them).
 
-The use of more advanced custom variables is described here: http://help.surveymonkey.com/articles/en_US/kb/What-are-custom-variables-and-how-do-I-use-them
+In short, the survey link can extract the `workerId` (or `assignmentId`) from an MTurk assignment and pass that as a custom field. The HTML and JavaScript necessary to do this is shown in detail here: https://github.com/leeper/MTurkR/blob/gh-pages/javascript/mturk-urlpipe.html. A minimum example of the relevant javascript to extract URL parameters in MTurk and attach them to a survey link is as follows:
 
+```
+function turkGetParam( name ) { 
+  var regexS = "[\?&]"+name+"=([^&#]*)"; 
+  var regex = new RegExp( regexS ); 
+  var tmpURL = fullurl; 
+  var results = regex.exec( tmpURL ); 
+  if( results == null ) { 
+    return ""; 
+  } else { 
+    return results[1];    
+  } 
+}
 
-In short, the survey link can extract the workerId (or assignmentId) from an MTurk assignment and pass that as a custom field. The HTML and JavaScript necessary to do this is shown in detail here: https://github.com/leeper/MTurkR/blob/gh-pages/javascript/mturk-urlpipe.html. This code example also prevents workers from seeing the link until they have accepted the HIT.
+var surveylink = new String("http://www.example.com/?" + "assignmentId=" + assign + "&hitId=" + hit + "&workerId=" + worker);
+
+/* the `surveylink` javascript variable can then be displayed to the worker using any javascript method */
+```
 
