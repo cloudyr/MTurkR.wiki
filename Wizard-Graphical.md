@@ -1,0 +1,1 @@
+MTurkR includes a lightweight graphical user interface to accomplish some of the tasks associated with managing HITs. However, it is created largely as an experiment in programming tcl/tk by the package author, and therefore does not have all of the package's features or necessarily work that well and it is quite ugly. Pull requests welcome!
