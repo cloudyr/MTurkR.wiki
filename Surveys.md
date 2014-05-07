@@ -120,3 +120,13 @@ var surveylink = new String("http://www.example.com/?" + "assignmentId=" + assig
 /* the `surveylink` javascript variable can then be displayed to the worker using any javascript method */
 ```
 
+### Google Forms ###
+
+[Google Forms](http://www.google.com/google-d-s/createforms.html) are one of the easiest and cheapest ways to create a simple survey. As with Survey Monkey, however, they cannot redirect to a custom URL and therefore cannot be used for ExternalQuestion HITs. But, you can configure [pre-populated form fields](https://support.google.com/drive/answer/160000?hl=en) based on the URL of the form, which will allow you to pre-fill the WorkerId and/or other fields in the survey form for purposes of tracking completed assignments.  To do this:
+
+ 1. Create your form
+ 2. Follow the directions [in the Google Forms documentation for creating pre-populated form fields]([pre-populated form fields](https://support.google.com/drive/answer/160000?hl=en)). You'll have to supply a dummy WorkerId (and any other fields) in order to generate the pre-filled URL.
+ 3. Copy the pre-filled URL from Step 2. Remove the dummy WorkerId (and any other field values).
+ 4. Plug the pre-filled URL into the javascript code shown immediately above (in the Survey Monkey example), allowing WorkerId (and any other fields) to be plugged in as appropriate.
+
+This will create an automatically generated WorkerId field in your form, but you may still want to supply completion codes to workers to enter back into the HIT.
