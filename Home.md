@@ -6,6 +6,7 @@ This wiki is a source of documentation for developers and users who are working 
 * Tutorials
   * [Creating HITs](HITs)
   * Qualifications
+    * [Using Qualifications as a Soft Worker Block](Qualifications-as-Blocks)
     * [Creating Qualifications and AnswerKeys](Qualification-Tests)
     * [Pre-Screening Workers with Qualification Tests](Qualification-Tests-for-Worker-Pre-Screening)
   * [Contacting Workers](ContactWorkers)
