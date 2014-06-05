@@ -2,24 +2,9 @@ Welcome to **MTurkR** - the open-source R Package that provides access to the [A
 
 This wiki is a source of documentation for developers and users who are working with (or contributing to) the MTurkR project.
 
-## Package installation
-
-The latest stable release of MTurkR can be installed from your local CRAN mirror and loaded using:
-```R
-install.packages("MTurkR")
-library("MTurkR")
-```
-
-The latest development release can be installed from GitHub using [devtools](https://github.com/hadley/devtools):
-```R
-# install.packages("devtools")
-library("devtools")
-install_github("leeper/MTurkR")
-library("MTurkR")
-```
-
 ## Quick navigation
 * Basic Tutorials
+  * [Installing MTurkR](Installation)
   * [Creating HITs](HITs)
   * Qualifications
     * [Using Qualifications as a Soft Worker Block](Qualifications-as-Blocks)
@@ -45,6 +30,7 @@ library("MTurkR")
 * [CRAN Documentation](http://cran.r-project.org/web/packages/MTurkR/MTurkR.pdf)
 * Examples in an introductory article: "[Crowdsourcing with R and the MTurk API](http://polmeth.wustl.edu/methodologist/tpm_v20_n2.pdf)" in *The Political Methodologist* 20(1):2-7.
 * Examples from a blog post by Solomon Messing: "[Streamline Your Mechanical Turk Workflow with MTurkR](http://solomonmessing.wordpress.com/2013/06/24/streamline-your-mechanical-turk-workflow-with-mturkr/)
+
 
 ## Places to get help with MTurk ##
 
