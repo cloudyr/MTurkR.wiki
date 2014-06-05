@@ -11,3 +11,13 @@ library("devtools")
 install_github("leeper/MTurkR")
 library("MTurkR")
 ```
+
+Once installed, you will need to supply your AWS Access Key ID and Secret Key (your "keypair") via the `credentials` function.
+
+```R
+credentials(keypair=c("AKIAJFYYWO3EEXAMPLE","Bpyq5ZqpQGshEKfcfd8CwUXEXAMPLE/tD0oqYGvI"))
+```
+
+Your keypair can be generated on the [IAM Management Console](https://console.aws.amazon.com/iam/home?#security_credential) under the heading **Access Keys**. Note that you only have access to your secret key once. After it is generated, you need to save it in a secure location. New keypairs can be generated at any time if yours has been lost, stolen, or forgotten.
+
+Specifying your keypair via `credentials` simplifies subsequent use of MTurkR, but you can always manually specify in each function call via the `keypair` argument.
