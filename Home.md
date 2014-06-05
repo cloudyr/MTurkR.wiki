@@ -1,9 +1,25 @@
-Welcome to **MTurkR** - the open-source R Package which provides access to the Amazon Mechanical Turk (MTurk) Requester API.
+Welcome to **MTurkR** - the open-source R Package that provides access to the [Amazon Mechanical Turk](https://requester.mturk.com/) (MTurk) [Requester API](http://docs.aws.amazon.com/AWSMechTurk/latest/AWSMturkAPI/Welcome.html).
 
 This wiki is a source of documentation for developers and users who are working with (or contributing to) the MTurkR project.
 
+## Package installation
+
+The latest stable release of MTurkR can be installed from your local CRAN mirror and loaded using:
+```R
+install.packages("MTurkR")
+library("MTurkR")
+```
+
+The latest development release can be installed from GitHub using [devtools](https://github.com/hadley/devtools):
+```R
+# install.packages("devtools")
+library("devtools")
+install_github("leeper/MTurkR")
+library("MTurkR")
+```
+
 ## Quick navigation
-* Tutorials
+* Basic Tutorials
   * [Creating HITs](HITs)
   * Qualifications
     * [Using Qualifications as a Soft Worker Block](Qualifications-as-Blocks)
