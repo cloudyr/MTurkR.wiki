@@ -69,9 +69,13 @@ RegisterHITType(title="10 Question Survey",
                 reward=".20", 
                 duration=seconds(hours=1), 
                 keywords="survey, questionnaire, politics")
-eq <- GenerateExternalQuestion(url="http://www.example.com/myhit.html",frame.height="400")
+eq <- GenerateExternalQuestion(url="https://www.example.com/myhit.html",frame.height="400")
 CreateHIT(hit.type=newhittype, question=eq$string)
 ```
+
+Some important notes:
+ 1. The site you're hosting the question on should be able to serve [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure), otherwise some browsers will treat the MTurk `<iframe>` as unsecure content.
+ 2. On the first page of your survey, you may want to remind workers to accept the HIT before completing the survey. With an ExternalQuestion, workers can preview the entire survey before accepting the HIT (indeed, they can complete the entire survey) but will be prevented from submitting the HIT back to MTurk. Reminding them to accept the HIT will save requester and workers some unnecessary hassle.
 
 
 
