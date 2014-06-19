@@ -37,7 +37,9 @@ RegisterHITType(title="10 Question Survey",
                 duration=seconds(hours=1), 
                 keywords="survey, questionnaire, politics")
 CreateHIT(hit.type=newhittype,
-          hitlayoutid="23ZGOOGQSCM61T1H5H9U0U00OQWFFU")
+          hitlayoutid="23ZGOOGQSCM61T1H5H9U0U00OQWFFU",
+          expiration = seconds(1), 
+          assignments = 1))
 ```
 
 
@@ -70,7 +72,10 @@ RegisterHITType(title="10 Question Survey",
                 duration=seconds(hours=1), 
                 keywords="survey, questionnaire, politics")
 eq <- GenerateExternalQuestion(url="https://www.example.com/myhit.html",frame.height="400")
-CreateHIT(hit.type=newhittype, question=eq$string)
+CreateHIT(hit.type = newhittype, 
+          question = eq$string, 
+          expiration = seconds(1), 
+          assignments = 1)
 ```
 
 Some important notes:
@@ -107,6 +112,7 @@ The use of the custom data field is [described in the Survey Monkey documentatio
 In short, the survey link can extract the `workerId` (or `assignmentId`) from an MTurk assignment and pass that as a custom field. The HTML and JavaScript necessary to do this is shown in detail here: https://github.com/leeper/MTurkR/blob/gh-pages/javascript/mturk-urlpipe.html. A minimum example of the relevant javascript to extract URL parameters in MTurk and attach them to a survey link is as follows:
 
 ```
+// function to extract parameters from URL
 function turkGetParam( name ) { 
   var regexS = "[\?&]"+name+"=([^&#]*)"; 
   var regex = new RegExp( regexS ); 
@@ -119,9 +125,25 @@ function turkGetParam( name ) {
   } 
 }
 
+// THIS IS THE LINE TO CAPTURE THE ACTUAL URL:
+var fullurl = window.location.href;
+
+// ASSIGNS THE URL PARAMETERS TO JAVASCRIPT VARIABLES
+var assign = turkGetParam('assignmentId');
+var hit = turkGetParam('hitId');
+var worker = turkGetParam('workerId');
+
+// CREATE A HYPERLINK URL TO BE DISPLAYED
 var surveylink = new String("http://www.example.com/?" + "assignmentId=" + assign + "&hitId=" + hit + "&workerId=" + worker);
 
-/* the `surveylink` javascript variable can then be displayed to the worker using any javascript method */
+// YOU MAY WANT TO CONDITIONALLY HANDLE ASSIGNMENTS THAT ARE IN "PREVIEW MODE"
+if(assign=="ASSIGNMENT_ID_NOT_AVAILABLE") {
+    // DO SOMETHING
+}
+else {
+    // SHOW THE ACTUAL LINK
+    // the `surveylink` variable can then be displayed to the worker using any method
+}
 ```
 
 ### Google Forms ###
