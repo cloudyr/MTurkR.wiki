@@ -16,23 +16,29 @@ The process for creating a worker-specific HIT is as follows:
 ```
 worker <- 'A12345EXAMPLE'
 # Create Qualification
-newqual <- CreateQualificationType('Qualification for Worker A12345EXAMPLE', 'Temporary Qualification for A12345EXAMPLE', 'Active')
+newqual <- CreateQualificationType(paste('Qualification for Worker', worker),
+                                   paste('Temporary Qualification for', worker), 
+                                   'Active')
 # Assign Qualification to Worker
 AssignQualification(newqual$QualificationTypeId, worker, value="100")
 
 # Generate QualificationRequirement data structure
-qr <- GenerateQualificationRequirement(newqual$QualificationTypeId,"=","100")
+qr <- GenerateQualificationRequirement(newqual$QualificationTypeId, "=", "100", preview = TRUE)
 # Create HIT
-hit <- 
-CreateHIT(title="Temporary HIT for A12345EXAMPLE",
-          description="Temporary HIT for A12345EXAMPLE",
-          reward=".10", # reward should be same as original HIT
-          duration=seconds(hours=1),
-          expiration=seconds(days=3),
-          keywords="technical error",
-          auto.approval.delay = '1', # one second delay in autoapproval
-          qual.req = qr, # attach new QualificationRequirement data structure
-          question=string) # question or hitlayoutid must be specified
+temphit <- 
+CreateHIT(title= paste("Temporary HIT for", worker),
+          description = paste("Temporary HIT for", worker),
+          reward = ".10", # reward should be same as original HIT
+          keywords = "technical error",
+          duration = seconds(hours=1),
+          # attach the new QualificationRequirement data structure:
+          qual.req = qr, 
+          expiration = seconds(days=3),
+          # one second delay in autoapproval:
+          auto.approval.delay = '1', 
+          # a question string or hitlayoutid must be specified:
+          # this example uses the simple `questionform.txt` example (from below)
+          question = paste(readLines("questionform.txt"), collapse='')) 
 
 # Optionally, contact worker about the HIT
 ContactWorker(worker, 'Complete HIT to get paid',
@@ -45,4 +51,34 @@ ApproveAllAssignments(hit = hit)
 
 # Dispose QualificationType after assignment approved
 DisposeQualificationType(newqual$QualificationTypeId)
+```
+
+
+A simple `QuestionForm` data structure can be used to for the `question` parameter in `CreateHIT`. Here's an example (called `questionform.txt` in the above example):
+
+```
+<QuestionForm xmlns="http://mechanicalturk.amazonaws.com/AWSMechanicalTurkDataSchemas/2005-10-01/QuestionForm.xsd">
+  <Overview>
+    <Title>Please Click "Yes" Below</Title>
+    <Text>Sorry you had problems with the HIT. Please click "yes" below to be paid.</Text>
+  </Overview>
+  <Question>
+    <QuestionIdentifier>question1</QuestionIdentifier>
+    <IsRequired>true</IsRequired>
+    <QuestionContent>
+      <Text>Just click "Yes"</Text>
+    </QuestionContent>
+    <AnswerSpecification>
+      <SelectionAnswer>
+        <StyleSuggestion>radiobutton</StyleSuggestion>
+        <Selections>
+          <Selection>
+            <SelectionIdentifier>1</SelectionIdentifier>
+            <Text>Yes</Text>
+          </Selection>
+        </Selections>
+      </SelectionAnswer>
+    </AnswerSpecification>
+  </Question>
+</QuestionForm>
 ```
