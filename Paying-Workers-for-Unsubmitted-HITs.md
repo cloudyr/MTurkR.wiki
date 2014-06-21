@@ -43,11 +43,11 @@ CreateHIT(title= paste("Temporary HIT for", worker),
 # Optionally, contact worker about the HIT
 ContactWorker(worker, 'Complete HIT to get paid',
 "I've created a HIT for you to be paid. Just search for your worker ID.\n
-All you have to do is enter 'ABC123' in the textbox and submit. You will be paid automatically.\n
+All you have to do is selection "Yes" and submit. You will be paid automatically.\n
 Sorry for the hassle.")
 
 # Optionally, approve assignment (if auto-approval not set)
-ApproveAllAssignments(hit = hit)
+#ApproveAllAssignments(hit = hit)
 
 # Dispose QualificationType after assignment approved
 DisposeQualificationType(newqual$QualificationTypeId)
