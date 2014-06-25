@@ -1,8 +1,8 @@
-An issue that commonly arises on the MTurk developer forum (see [here](https://forums.aws.amazon.com/thread.jspa?messageID=517026&#517026)) or StackOverflow (see [here](http://stackoverflow.com/questions/3979928/in-mturk-how-can-i-use-participation-in-a-previous-hit-or-series-of-hits-as-a/16415447?noredirect=1#comment37063010_16415447)) is the issue of how to prevent workers from completing a new HIT if they have completed a HIT in the past. One reason this might come up is that a requester has posted a first HIT and received completed work, then changes in the HIT dramatically and reposts it as a new HIT. 
+An issue that commonly arises on the MTurk developer forum (see [here](https://forums.aws.amazon.com/thread.jspa?messageID=517026&#517026)) or StackOverflow (see [here](http://stackoverflow.com/questions/3979928/in-mturk-how-can-i-use-participation-in-a-previous-hit-or-series-of-hits-as-a/16415447?noredirect=1#comment37063010_16415447)) is the issue of how to prevent workers from completing a new HIT if they have completed a HIT in the past. One reason this might come up is that a requester has posted a first HIT and received completed work, then changes the HIT dramatically and reposts it as a new HIT but wants to avoid retakes by workers from the earlier HIT. 
 
 How do you achieve this? The MTurk Requester User Interface supplies no mechanism for handling this. So there are some common practices:
  1. One suggestion from AWS in the past was to block the workers who completed the first HIT (using, for example, `BlockWorker`) but this has proven to be less than ideal solution. For one, it doesn't prevent workers from seeing the HIT. Instead, when they try to accept the HIT they're told they've been blocked. Technically this should have no impact on them, but the message shown is a bit threatening and typically creates bad reactions on the worker forums, in TurkOpticon ratings, and via email.
- 2. You can include a note in the HIT that workers retaking the HIT will have their assignments rejected. This puts all of the burden on the worker, who often does not have access to a list of the HITs they've complted in the past. If you choose this option, you need to supply a list of WorkerIds that are not eligible to complete the HIT or supply the worker with some way of checking whether they've previously completed this specific task. The MTurk worker interface supplies no such information.
+ 2. You can include a note in the HIT that workers retaking the HIT will have their assignments rejected. This puts all of the burden on the worker, who often does not have access to a list of the HITs they've completed in the past. If you choose this option, you need to supply a list of WorkerIds that are not eligible to complete the HIT or supply the worker with some way of checking whether they've previously completed this specific task. The MTurk worker interface supplies no such information.
  3. Finally, you can use javascript to "soft block" workers. Essentially, once they accept the HIT, you can use javascript to prevent the worker from seeing the HIT or clicking a link to an off-site page. The relevant javascript code is [available here](Soft-Block-Javascript).
 
 The current best practice is to instead use a Qualification Requirement to only allow new workers to complete the new HIT. This technically requires several steps:
@@ -55,11 +55,13 @@ GenerateQualificationRequirement(thenewqual$QualificationTypeId,"==","100")
 # create HIT
 newhit <- 
 CreateHIT(
-    title="Survey",
-    description="5 question survey",
-    reward=".10",
-    duration=seconds(days=4),
-    keywords="survey, questionnaire",
+    title = "Survey",
+    description = "5 question survey",
+    reward = ".10",
+    duration = seconds(days=1),
+    keywords = "survey, questionnaire",
+    expiration = seconds(days=7),
+    assignments = 50,
     hitlayoutid = "23ZGOOGQSCM61T1H5H9U0U00OQWFFU",
     qual.req = req)
 
