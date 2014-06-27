@@ -6,35 +6,48 @@ Here's some example code:
 
 ```javascript
 <script type="text/javascript">
-// RETRIEVE URL
-var fullurl=new String();
-// THIS IS THE LINE TO CAPTURE THE ACTUAL URL:
-var fullurl=document.location.href;
+// DEFINE FUNCTION TO EXTRACT PARAMETERS FROM URL
+function turkGetParam( name ) { 
+  var regexS = "[\?&]"+name+"=([^&#]*)"; 
+  var regex = new RegExp( regexS ); 
+  var tmpURL = fullurl; 
+  var results = regex.exec( tmpURL ); 
+  if( results == null ) { 
+    return ""; 
+  } else { 
+    return results[1];    
+  } 
+}
 
-// FIND workerId IN THE URL PARAMETERS
-var bits = new Array();
-bits = fullurl.split("&");
-var finalbit = new Array();
-finalbit = bits[2].split("=");
+// THIS IS THE LINE TO CAPTURE THE ACTUAL URL:
+var fullurl = window.location.href;
+
+// ASSIGNS THE URL PARAMETERS TO JAVASCRIPT VARIABLES
+var assign = turkGetParam('assignmentId');
+var hit = turkGetParam('hitId');
+var worker = turkGetParam('workerId');
 
 // WHAT TO DO IF THE WORKER IS PREVIEWING THE HIT
-if(finalbit[1]=="ASSIGNMENT_ID_NOT_AVAILABLE")
+if(assign=="ASSIGNMENT_ID_NOT_AVAILABLE")
     {
     document.write("<p style='font-weight:bold;text-align:center;'>Link will become available once you accept the HIT.</p>");
     }
 // CHECK workerId AGAINST THE LIST OF INELIGIBLE WORKERS
-else if (finalbit[1]=="A23JA6ICO4BPQ5" ||
-    finalbit[1]=="A3DTS2LSSZGK5W" ||
-    finalbit[1]=="A3JMPI8HZATQ4Q" ||
-    finalbit[1]=="AFIIFNK4FM7MZ"
+else if (worker=="A23JA6ICO4BPQ5" ||
+         worker=="A3DTS2LSSZGK5W" ||
+         worker=="A3JMPI8HZATQ4Q" ||
+         worker=="AFIIFNK4FM7MZ"
     )
   { 
+    // DISPLAY AN ERROR MESSAGE TO THE WORKER
     document.write("<b>You have already completed this survey and are therefore ineligible to complete it again. Sorry.</b>");
   }
 // IF NOT IN THE ABOVE LIST AND NOT PREVIEWING, DISPLAY LINK
 // COULD BE RECONFIGURED TO DO SOMETHING ELSE, BUT THIS IS A SIMPLE EXAMPLE
 else {
-  var surveylink = new String("https://www.text.com/survey");
+  // CREATE A HYPERLINK URL TO BE DISPLAYED
+  var surveylink = new String("http://www.example.com/" + "?assignmentId=" + assign + "&hitId=" + hit + "&workerId=" + worker);
+  // DISPLAY THE LINK
   document.write("<a href=\"" + surveylink + "\" target=\"_blank\">Click here to complete the survey</a><br />");
   }
 </script>
