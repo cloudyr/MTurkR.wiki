@@ -36,12 +36,13 @@ This wiki is a source of documentation for developers and users who are working 
 
 * The [Amazon Mechanical Turk Blog](http://mechanicalturk.typepad.com/)
 
-* For help from workers or to advertise HITs/recruit workers, visit:
+* For help from workers, to advertise HITs/recruit workers, or see what MTurk workers are thinking and saying about MTurk visit:
   * [MTurk Forum](http://mturkforum.com/)
   * [TurkerNation](http://www.turkernation.com/)
   * [MTurkWiki Forum](http://mturkwiki.net/forum/index.php)
   * [The MTurk subreddit](http://www.reddit.com/r/mturk) or [Hits Worth Turking For](http://www.reddit.com/r/HITsWorthTurkingFor/)
   * [mturkgrind](http://www.mturkgrind.com/forum.php) and [its associated subreddit](http://www.reddit.com/r/mturkgrind/)
+  * [Dynamo](http://www.wearedynamo.org/), an Turker activist group, who have a set of worker-written [Guidelines for Academic Requesters](http://wearedynamo.org/Guidelines_for_Academic_Requesters.pdf)
 
 * What are workers talking about? Check out [mTurk Lingo](http://mturklingo.com/), the urban dictionary for MTurk.
 
