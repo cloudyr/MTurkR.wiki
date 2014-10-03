@@ -34,11 +34,13 @@ There are a few steps you'll need to complete before you start working with MTur
 ### Introduction to the Simple Wizard (Text Based)
 
 ![](http://www.kylehamilton.com/files/mturkR/8.png)
-* To start with the text based wizard you must use the command mturkr.wizard(“simple”)
+* To start with the text based wizard you must use the command `mturkr.wizard("simple")`.
 * Copy and paste your AWS Access Key ID and the Secret Access Key, then this menu should pop up
 * You will be prompted whether you want to use the "Sandbox". The sandbox is a trial server where you can test out operations before making them available on the real MTurk site.
 
 Navigating the simple, text-based wizard is via numbered menus. To select any option on a menu, simply enter the number listed next to the item. The number `0` is used on each menu to exit. Thus, if you enter a dialog but wish to return to the main menu, simply press `0` and hit `<Enter>`/`<Return>`.
+
+If you start the wizard with `mturkr.wizard("simpleGUI")`, you can instead use a point-and-click set of menus. The contents of the wizard are otherwise identical to the text-based version.
 
 
 ***
