@@ -1,8 +1,8 @@
-Introduction to the Simple Wizard (Text Based)
-=========
-This is an introduction to the [MTurkR] Simple Wizard, all of these screenshots were taken in Rstudio using MTurkR v0.4
+# Introduction to the Simple Wizard (Text Based) #
 
-### Getting Started with MTurkR
+This is an introduction to the [MTurkR] simple wizard, which supplies some basic interactive features for using MTurk. Users interested in functionality not supplied here may also be interested in [the graphical wizard](Wizard Graphical) or in using the MTurkR functions directly via the command line.
+
+## Getting Started with MTurkR ##
 There are a few steps you'll need to complete before you start working with MTurkR, after getting your AWS security credentials you'll be able to start working with MTurkR. All screenshots in this tutorial were taken in RStudio.
 
 ![](http://www.kylehamilton.com/files/mturkR/4.png)
@@ -31,7 +31,7 @@ There are a few steps you'll need to complete before you start working with MTur
 
 ***
 
-### Introduction to the Simple Wizard (Text Based)
+## Introduction to the Simple Wizard ##
 
 ![](http://www.kylehamilton.com/files/mturkR/8.png)
 * To start with the text based wizard you must use the command `mturkr.wizard("simple")`.
@@ -44,17 +44,17 @@ If you start the wizard with `mturkr.wizard("simpleGUI")`, you can instead use a
 
 
 ***
-####Option 1: Check Account Balance 
+###Option 1: Check Account Balance 
 ![](http://www.kylehamilton.com/files/mturkR/1-1.png)
 * This command will allow you to see how much money is left in your MTurk account, this will only show how much you have in your requester account and will not count any money you've earned doing HIT's.
 
 ***
-####Option 2: Check Sufficient Funds
+###Option 2: Check Sufficient Funds
 
 This option allows you to estimate whether you have sufficient funds in your MTurk account to finance a particular HIT. It is simply a calculator that wraps around `AccountBalance`.
 
 ***
-####Option 3: Create HIT
+###Option 3: Create HIT
 
 This option walks you through how to create a HIT. The wizard only supports creating HITs in two ways:
 
@@ -64,27 +64,27 @@ This option walks you through how to create a HIT. The wizard only supports crea
 The wizard will walk through all of the information required to create the HIT, then execute the request and print the HITId for the new HIT to the console.
 
 ***
-####Option 4: Check HIT Status
+###Option 4: Check HIT Status
 
 This operation will check the status of a HIT by simply prompting for a HITId (for example, as returned by the Create HIT dialog). Details will be printed to the console.
 
 ***
-####Option 5: Get Assignments
+###Option 5: Get Assignments
 
 This operation will retrieve assignment details for either a specific assignment or an entire HIT. This requires either the AssignmentId or HITId, respectively.
 
 ***
-####Option 6: Extend HIT
+###Option 6: Extend HIT
 
 This operation will add time and/or assignments to a specified HIT. After being prompted for the HITId, a dialog will allow you to add time (in seconds), assignments, or both.
 
 ***
-####Option 7: Expire HIT
+###Option 7: Expire HIT
 
 This operation will expire a HIT (thus making it unavailable to workers). All that is required is the HITId. To reopen the HIT to workers, use the Extend HIT dialog.
 
 ***
-####Option 8: Approve Assignment(s)
+###Option 8: Approve Assignment(s)
 
 This operation will allow you to approve one or more assignments. You have the choice to approve:
 
@@ -97,7 +97,7 @@ For one assignment, you will be prompted to enter the AssignmentId. For multiple
 Details in each case will be printed to the console.
 
 ***
-####Option 9: Reject Assignment(s)
+###Option 9: Reject Assignment(s)
 
 Similar to approving assignments, this dialog will allow you to reject one or more assignments. It is not possible to reject all assignments for a HIT. For one assignment, you will be prompted to enter the AssignmentId. For multiple assignments, you first be prompted for the number of assignments you will reject followed by prompts for each of the AssignmentIds, specified one per line.
 
@@ -106,7 +106,7 @@ In either case you will also be prompted to supply a reason for the rejection, w
 Details in each case will be printed to the console.
 
 ***
-####Option 10: Grant Bonus(es)
+###Option 10: Grant Bonus(es)
 
 This dialog allows you to supply bonuses to one or more workers. 
 
@@ -117,7 +117,7 @@ If you choose to grant a bonus to multiple workers, you will be prompted for the
 Some details will be printed to the console.
 
 ***
-####Option 11: Contacting Workers  
+###Option 11: Contacting Workers  
 
 This dialog allows you to contact workers via email using their WorkerId. You can email one or multiple workers. 
 
@@ -135,17 +135,17 @@ The result is a text-based based email:
 ![](http://www.kylehamilton.com/files/mturkR/10.png)
  
 ***
-####Option 12: Block Worker
+###Option 12: Block Worker
 
 This dialog will allow you to block a worker. A block prevents a worker from completing your HITs (but note that the HITs will still be visible to them in the worker interface). You can only block workers one at a time. You will simply be prompted for their WorkerId and a reason for the block.
 
 ***
-####Option 13: Unblock Worker
+###Option 13: Unblock Worker
 
 This dialog will allow you to unblock a worker that you previously blocked. You can only unblock workers one at a time. You will simply be prompted for their WorkerId.
 
 ***
-####Option 14: Manage Qualifications
+###Option 14: Manage Qualifications
 
 This option opens up a large menu of subsequent options that all relate to Qualifications. That menu looks like:
 
@@ -165,7 +165,7 @@ What would you like to do?
 These options are intended for more advanced users who are interested in creating QualificationTypes, granting those Qualifications to workers, and managing qualifications.
 
 ***
-####Option 15: Requester Statistics
+###Option 15: Requester Statistics
 * Requester Statistics will show you some basic information about your requester account.
 * You can filter your requester statistics based on time
  * One Day
@@ -184,7 +184,7 @@ These options are intended for more advanced users who are interested in creatin
 
 
 ***
-####Option 16: Worker Statistics
+###Option 16: Worker Statistics
 
 This dialog will return some statistics about a particular worker that describe their previous work for you (and you only). You will be prompted to enter their WorkerId and then select a time period for the statistics, one of:
 
@@ -196,12 +196,12 @@ This dialog will return some statistics about a particular worker that describe 
 Some details will then be printed to the console.
 
 ***
-####Option 17: Open MTurk RUI Pages
+###Option 17: Open MTurk RUI Pages
 
 This dialog is simply meant to provide easy access to some of the Requester User Interface pages on the MTurk website. For example, you can open the page to manage a given worker or HIT.
 
 ***
-####Option 18: Load MTurkR Log File/Entries
+###Option 18: Load MTurkR Log File/Entries
 
 This dialog allows you to view the raw API response for previous MTurk requests. This can be helpful for figuring out what went wrong in a request. You can choose between:
 
