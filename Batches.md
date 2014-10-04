@@ -1,13 +1,13 @@
-# Mimicking the RUI Batch Features #
+# Mimicking the RUI Features #
 
 **MTurkR** supplies many features that the Requester User Interface (RUI) does not offer. But the RUI also has a few features that are hard to emulate in R. This page describes some techniques for mimicking a couple of those features.
 
 ---
 ## Performing MTurkR Operations on RUI Batches ##
 
-As of v0.5.32, MTurkR can perform many operations at the batch level. Specifically, `HITStatus`, `ApproveAllAssignments`, `ChangeHITType`, `DisposeHIT`, `DisableHIT`, `ExpireHIT`, `ExtendHIT`, `GetAssignment`, `GetBonuses`, and `SetHITAsReviewing` now include an optional `annotation` argument that can be used to apply the function to all HITs of a given batch. This works just like supplying a `hit.type` argument worked in earlier version of MTurkR.
+As of v0.5.32, MTurkR can perform many operations at the batch level. A batch is a feature unique to the RUI that behaves groups a set of HITs of the same HITType that were created at the same time. It is not possible to create batches via MTurkR but it is possible to perform some operations on batches that were created in the RUI. Specifically, `HITStatus`, `ApproveAllAssignments`, `ChangeHITType`, `DisposeHIT`, `DisableHIT`, `ExpireHIT`, `ExtendHIT`, `GetAssignment`, `GetBonuses`, and `SetHITAsReviewing` now include an optional `annotation` argument that can be used to apply the function to all HITs of a given batch. This works just like supplying a `hit.type` argument worked in earlier version of MTurkR.
 
-For example, to add two assignments to every HIT in an RUI-created batch, simply determine the "batch number" by clicking on a batch from the [Manage HITs Page](https://requester.mturk.com/manage) on the RUI and copying the batch number from the URL, create a character string of the form `BatchId:78382;`, and supply it as the `annotation` argument to `ExtendHIT`:
+For example, to add two assignments to every HIT in an RUI-created batch, simply determine the "batch number" by clicking on a batch from the ["Manage HITs" page](https://requester.mturk.com/manage) on the RUI and copying the batch number from the URL, create a character string of the form `"BatchId:78382;"`, and supply it as the `annotation` argument to `ExtendHIT`:
 
 ```
 ExtendHIT(annotation = "BatchId:78382;", add.assignments = 2)
@@ -20,6 +20,10 @@ ExpireHIT(annotation = "BatchId:78382;")
 GetAssignments(annotation = "BatchId:78382;")
 DisposeHIT(annotation = "BatchId:78382;")
 ```
+
+This allows MTurkR to perform many operations equivalent to those performed in the RUI without having to apply an operation to an entire HITType (for which there might be many distinct batches).
+
+The annotation field can also be used to create batch-like groups of HITs of the same HITType using MTurkR. `CreateHIT` also has an `annotation` field that can be used to provide a unique identifier to one or more HITs. As with a batch, this annotation field can be used to perform operations on all HITs that have the same annotation field. (Note: Unfortunately, specifying the same annotation field for multiple HITs will not create a batch in the RUI. Batches can only be created via the RUI.)
 
 ---
 ## HIT Layout Parameter Inputs and Outputs ##
