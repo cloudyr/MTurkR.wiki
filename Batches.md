@@ -1,11 +1,30 @@
-# Mimicking the Requester UI Batch Features #
+# Mimicking the RUI Batch Features #
 
-**MTurkR** supplies many features that the Requester UI does not offer. But the Requester UI also has a few features that are hard to emulate in R. This page describes some techniques for mimicking a couple of those features.
+**MTurkR** supplies many features that the Requester User Interface (RUI) does not offer. But the RUI also has a few features that are hard to emulate in R. This page describes some techniques for mimicking a couple of those features.
+
+---
+## Performing MTurkR Operations on RUI Batches ##
+
+As of v0.5.32, MTurkR can perform many operations at the batch level. Specifically, `HITStatus`, `ApproveAllAssignments`, `ChangeHITType`, `DisposeHIT`, `DisableHIT`, `ExpireHIT`, `ExtendHIT`, `GetAssignment`, `GetBonuses`, and `SetHITAsReviewing` now include an optional `annotation` argument that can be used to apply the function to all HITs of a given batch. This works just like supplying a `hit.type` argument worked in earlier version of MTurkR.
+
+For example, to add two assignments to every HIT in an RUI-created batch, simply determine the "batch number" by clicking on a batch from the [Manage HITs Page](https://requester.mturk.com/manage) on the RUI and copying the batch number from the URL, create a character string of the form `BatchId:78382;`, and supply it as the `annotation` argument to `ExtendHIT`:
+
+```
+ExtendHIT(annotation = "BatchId:78382;", add.assignments = 2)
+```
+
+The same format applies to other MTurkR functions, for example:
+
+```
+ExpireHIT(annotation = "BatchId:78382;")
+GetAssignments(annotation = "BatchId:78382;")
+DisposeHIT(annotation = "BatchId:78382;")
+```
 
 ---
 ## HIT Layout Parameter Inputs and Outputs ##
 
-Through HITLayout parameters, **MTurkR** can mimick the batch HIT creation features of the Requester UI. But, because the MTurk application does not preserve HITLayout inputs (at least not in a way that is accessible via the API), it is not straightforward to match HITLayout parameter input values to the assignment results of HITs.
+Through HITLayout parameters, **MTurkR** can mimick the batch HIT creation features of the RUI. But, because the MTurk application does not preserve HITLayout inputs (at least not in a way that is accessible via the API), it is not straightforward to match HITLayout parameter input values to the assignment results of HITs.
 
 We can mimic this using the following workflow:
 
