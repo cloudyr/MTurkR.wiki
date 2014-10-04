@@ -24,7 +24,9 @@ This wiki is a source of documentation for developers and users who are working 
   * [Graphical Wizard](Wizard-Graphical)
   * [Simple Text Based Wizard](Wizard-Text-Based)
 * [Mimic batch features of Requester UI](Batches)
-* [Check your TurkOpticon reviewer ratings from R](Turkopticon)
+* MTurk Researcher Ethics
+  * [How much do your HITs pay per hour?](Wages)
+  * [Check your TurkOpticon reviewer ratings from R](Turkopticon)
 
 ## Other off-site code examples
 
