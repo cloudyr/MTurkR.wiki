@@ -75,13 +75,12 @@ merge(inputvalues,assignmentresults,all=TRUE,by="HITId")
 ---
 ## HIT Pay and Efficiency Statistics ##
 
-Another nice feature of the Requester UI is the ability to quickly see how long workers are spending on HITs and how that work translates into dollars/hour figures. The data necessary to calculate this is all returned by MTurkR, but it needs a little bit of simple wrapping to output it nicely. Here's a function that calculates all of the relevant information for a HIT:
+Another nice feature of the RUI is the ability to quickly see how long workers are spending on HITs and how that work translates into dollars/hour figures (see also: [Wages](Wages)). The data necessary to calculate this is all returned by MTurkR, but it needs a little bit of simple wrapping to output it nicely. Here's a function that calculates all of the relevant information for a HIT:
 
 ```r
 hitstats <- function(hit){
     info <- status(hit=hit)
     assign <- assignments(hit=hit,return.all=TRUE)
-
     out <- list(    HITId=info$HITId,
                     HITTypeId=info$HITTypeId,
                     CreationDate=info$CreationTime,
