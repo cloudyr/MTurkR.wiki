@@ -37,13 +37,13 @@ This wiki is a source of documentation for developers and users who are working 
 
 ## Places to get help with MTurk ##
 
-* The [Amazon Mechanical Turk Blog](http://mechanicalturk.typepad.com/)
+* The official [Amazon Mechanical Turk Blog](http://mechanicalturk.typepad.com/)
 
 * For help from workers, to advertise HITs/recruit workers, or see what MTurk workers are thinking and saying about MTurk visit:
   * [MTurk Forum](http://mturkforum.com/)
-  * [TurkerNation](http://www.turkernation.com/)
+  * [TurkerNation](http://www.turkernation.com/) (also [on Twitter](https://twitter.com/TurkerNational))
   * [MTurkWiki Forum](http://mturkwiki.net/forum/index.php)
-  * [The MTurk subreddit](http://www.reddit.com/r/mturk) or [Hits Worth Turking For](http://www.reddit.com/r/HITsWorthTurkingFor/)
+  * [The MTurk subreddit](http://www.reddit.com/r/mturk) or [Hits Worth Turking For](http://www.reddit.com/r/HITsWorthTurkingFor/) (also [on Twitter](https://twitter.com/HWTurking4))
   * [mturkgrind](http://www.mturkgrind.com/forum.php) and [its associated subreddit](http://www.reddit.com/r/mturkgrind/)
   * [Dynamo](http://www.wearedynamo.org/), an Turker activist group, who have a set of worker-written [Guidelines for Academic Requesters](http://wearedynamo.org/Guidelines_for_Academic_Requesters.pdf)
 
@@ -53,4 +53,4 @@ This wiki is a source of documentation for developers and users who are working 
 
 * Post your question on [Stack Exchange](http://stackoverflow.com/questions/tagged/mechanicalturk+r) or the [AWS Developer Forum](https://forums.aws.amazon.com/forum.jspa?forumID=11)
 
-Comments, feedback, bug reports, and suggestions on MTurkR are welcome [via email](mailto:thosjleeper@gmail.com?subject=MTurkR) and [on GitHub](https://github.com/leeper/MTurkR/issues)
+Comments, feedback, bug reports, and suggestions on MTurkR are welcome [via email](mailto:thosjleeper@gmail.com?subject=MTurkR), [on Twitter](https://twitter.com/thosjleeper), and [on GitHub](https://github.com/leeper/MTurkR/issues)
