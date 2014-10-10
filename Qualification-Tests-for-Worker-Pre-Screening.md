@@ -4,7 +4,7 @@ It is sometimes needed to pre-screen workers based on demographics in order to r
 
 Our purpose was to create a Qualification that would qualify MTurk workers to take one of three versions of nearly identical HITs based on their ideology. We wanted to get equal numbers of liberals, conservatives, and moderates in our final survey, so pre-screening workers for their ideology using a Qualification Test allows us to control how many liberals, conservatives, and moderates have access to the HIT. Specifically, once enough, e.g., liberals have completed the study, we can close the HIT that is accessible to liberals while leaving open the two other HITs that are accessible to conservatives and moderates, respectively. As should be clear, any given worker can therefore only complete one of the HITs.
 
-We begin by creating the Qualification (with Test and AnswerKey). This is relatively simple. Note: The full XML code for both the Test and AnswerKey are shown below.
+We begin by creating the Qualification (with Test and AnswerKey). This is relatively simple. Note: The full XML code for both the Test and AnswerKey are shown below. The Test must be written in MTurk's [QuestionForm](http://docs.aws.amazon.com/AWSMechTurk/latest/AWSMturkAPI/ApiReference_QuestionFormDataStructureArticle.html) format and the AnswerKey must be in MTurk's [AnswerKey](http://docs.aws.amazon.com/AWSMechTurk/latest/AWSMturkAPI/ApiReference_AnswerKeyDataStructureArticle.html) format.
 
 ```r
 # Load the XML files
