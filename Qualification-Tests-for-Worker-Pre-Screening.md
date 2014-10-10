@@ -244,58 +244,57 @@ Note how the Qualfication Test includes several questions, but only `question4` 
 
 ```xml
 <AnswerKey xmlns="http://mechanicalturk.amazonaws.com/AWSMechanicalTurkDataSchemas/2005-10-01/AnswerKey.xsd">
-<Question>
-<QuestionIdentifier>question1</QuestionIdentifier>
-<AnswerOption>
-<SelectionIdentifier>1</SelectionIdentifier>
-<AnswerScore>0</AnswerScore>
-</AnswerOption>
-</Question>
-<Question>
-<QuestionIdentifier>question2</QuestionIdentifier>
-<AnswerOption>
-<SelectionIdentifier>1</SelectionIdentifier>
-<AnswerScore>0</AnswerScore>
-</AnswerOption>
-</Question>
-<Question>
-<QuestionIdentifier>question3</QuestionIdentifier>
-<AnswerOption>
-<SelectionIdentifier>1</SelectionIdentifier>
-<AnswerScore>0</AnswerScore>
-</AnswerOption>
-</Question>
-<Question>
-<QuestionIdentifier>question4</QuestionIdentifier>
-<AnswerOption>
-<SelectionIdentifier>1</SelectionIdentifier>
-<AnswerScore>1</AnswerScore>
-</AnswerOption>
-<AnswerOption>
-<SelectionIdentifier>2</SelectionIdentifier>
-<AnswerScore>2</AnswerScore>
-</AnswerOption>
-<AnswerOption>
-<SelectionIdentifier>3</SelectionIdentifier>
-<AnswerScore>3</AnswerScore>
-</AnswerOption>
-<AnswerOption>
-<SelectionIdentifier>4</SelectionIdentifier>
-<AnswerScore>2</AnswerScore>
-</AnswerOption>
-</Question>
-<Question>
-<QuestionIdentifier>question5</QuestionIdentifier>
-<AnswerOption>
-<SelectionIdentifier>1</SelectionIdentifier>
-<AnswerScore>0</AnswerScore>
-</AnswerOption>
-</Question>
-<QualificationValueMapping>
-<PercentageMapping>
-<MaximumSummedScore>4</MaximumSummedScore>
-</PercentageMapping>
-</QualificationValueMapping>
+    <Question>
+        <QuestionIdentifier>question1</QuestionIdentifier>
+        <AnswerOption>
+            <SelectionIdentifier>1</SelectionIdentifier>
+            <AnswerScore>0</AnswerScore>
+        </AnswerOption>
+    </Question>
+    <Question>
+        <QuestionIdentifier>question2</QuestionIdentifier>
+        <AnswerOption>
+            <SelectionIdentifier>1</SelectionIdentifier>
+            <AnswerScore>0</AnswerScore>
+        </AnswerOption>
+    </Question>
+    <Question>
+        <QuestionIdentifier>question3</QuestionIdentifier>
+        <AnswerOption>
+            <SelectionIdentifier>1</SelectionIdentifier>
+            <AnswerScore>0</AnswerScore>
+        </AnswerOption>
+    </Question>
+    <Question>
+        <QuestionIdentifier>question4</QuestionIdentifier>
+        <AnswerOption>
+            <SelectionIdentifier>1</SelectionIdentifier>
+            <AnswerScore>1</AnswerScore>
+        </AnswerOption>
+        <AnswerOption>
+            <SelectionIdentifier>2</SelectionIdentifier>
+            <AnswerScore>2</AnswerScore>
+        </AnswerOption>
+        <AnswerOption>
+            <SelectionIdentifier>3</SelectionIdentifier>
+            <AnswerScore>3</AnswerScore>
+        </AnswerOption>
+        <AnswerOption>
+            <SelectionIdentifier>4</SelectionIdentifier>
+            <AnswerScore>2</AnswerScore>
+        </AnswerOption>
+    </Question>
+    <Question>
+        <QuestionIdentifier>question5</QuestionIdentifier>
+        <AnswerOption>
+            <SelectionIdentifier>1</SelectionIdentifier>
+            <AnswerScore>0</AnswerScore>
+        </AnswerOption>
+    </Question>
+    <QualificationValueMapping>
+        <PercentageMapping>
+            <MaximumSummedScore>4</MaximumSummedScore>
+        </PercentageMapping>
+    </QualificationValueMapping>
 </AnswerKey>
-
 ```
