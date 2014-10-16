@@ -1,3 +1,5 @@
+# Contacting Workers #
+
 **MTurkR** provides one function to contact workers, but the function can be used in several different ways depending on your workflow. In any case, MTurk limits a requester to contacting workers who have completed an assignment for them in the past. This means that a requester cannot contact workers who have started but returned assignments, nor any other worker (this is to prevent spam).
 
 ## Contacting one worker ##
