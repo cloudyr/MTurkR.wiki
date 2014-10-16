@@ -112,7 +112,7 @@ The use of the custom data field is [described in the Survey Monkey documentatio
 In short, the survey link can extract the `workerId` (or `assignmentId`) from an MTurk assignment and pass that as a custom field. The HTML and JavaScript necessary to do this is shown in detail here: https://github.com/leeper/MTurkR/blob/gh-pages/javascript/mturk-urlpipe.html. A minimum example of the relevant javascript to extract URL parameters in MTurk and attach them to a survey link is as follows:
 
 ```
-// function to extract parameters from URL
+/* function to extract parameters from URL */
 function turkGetParam( name ) { 
   var regexS = "[\?&]"+name+"=([^&#]*)"; 
   var regex = new RegExp( regexS ); 
@@ -125,24 +125,24 @@ function turkGetParam( name ) {
   } 
 }
 
-// THIS IS THE LINE TO CAPTURE THE ACTUAL URL:
+/* THIS IS THE LINE TO CAPTURE THE ACTUAL URL: */
 var fullurl = window.location.href;
 
-// ASSIGNS THE URL PARAMETERS TO JAVASCRIPT VARIABLES
+/* ASSIGNS THE URL PARAMETERS TO JAVASCRIPT VARIABLES */
 var assign = turkGetParam('assignmentId');
 var hit = turkGetParam('hitId');
 var worker = turkGetParam('workerId');
 
-// CREATE A HYPERLINK URL TO BE DISPLAYED
+/* CREATE A HYPERLINK URL TO BE DISPLAYED */
 var surveylink = new String("http://www.example.com/?" + "assignmentId=" + assign + "&hitId=" + hit + "&workerId=" + worker);
 
-// YOU MAY WANT TO CONDITIONALLY HANDLE ASSIGNMENTS THAT ARE IN "PREVIEW MODE"
+/* YOU MAY WANT TO CONDITIONALLY HANDLE ASSIGNMENTS THAT ARE IN "PREVIEW MODE" */
 if(assign=="ASSIGNMENT_ID_NOT_AVAILABLE") {
-    // DO SOMETHING
+    /* DO SOMETHING */
 }
 else {
-    // SHOW THE ACTUAL LINK
-    // the `surveylink` variable can then be displayed to the worker using any method
+    /* SHOW THE ACTUAL LINK */
+    /* the `surveylink` variable can then be displayed to the worker using any method */
 }
 ```
 
