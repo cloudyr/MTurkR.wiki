@@ -11,7 +11,7 @@ This wiki is a source of documentation for developers and users who are working 
     * [Using Javascript as a Soft Worker Block](Soft-Block-Javascript)
     * [Creating Qualifications and AnswerKeys](Qualification-Tests)
     * [Pre-Screening Workers with Qualification Tests](Qualification-Tests-for-Worker-Pre-Screening)
-  * [Contacting Workers](ContactWorkers)
+  * [Contacting Workers](Contact-Workers)
   * [Automatic scoring with HIT and Assignment Review Policies](Review Policies)
   * [Checking the status of your HITs](HIT Status)
   * [Requester statistics and worker statistics](Statistics)
