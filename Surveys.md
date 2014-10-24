@@ -42,7 +42,7 @@ CreateHIT(hit.type=newhittype,
           assignments = 1))
 ```
 
-
+You can use [Assignment-level ReviewPolicies](Review-Policies) to automatically approve and/or reject assignments when they submit correct or incorrect codes, respectively. To do this, generate the completion code using Javascript in the HIT and pass this code to Qualtrics as a URL query string parameter (as you do the WorkerId and AssignmentId). Then, have Qualtrics extract the completion code and show it to the worker at the end of the survey. When the worker enters the code in the HIT, you can have a Javascript function that checks whether the code entered matches the code originally sent to Qualtrics and generate a hidden form field that's called something like `correct` and enter values of "yes" or "no", respectively. You could then approve everyone who matches by setting up the ReviewPolicy to approve whenever `correct` is equal to `"yes"` and reject whenever `correct` is equal to "no".
 
 ### ExternalQuestion method ###
 
