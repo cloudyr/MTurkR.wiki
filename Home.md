@@ -5,6 +5,7 @@ This wiki is a source of documentation for developers and users who are working 
 ## Quick navigation
 * Basic Tutorials
   * [Installing MTurkR](Installation)
+    * [Troubleshooting](Troubleshooting)
   * [Creating HITs](HITs)
   * Qualifications
     * [Using Qualifications as a Soft Worker Block](Qualifications-as-Blocks)
@@ -15,7 +16,7 @@ This wiki is a source of documentation for developers and users who are working 
   * [Automatic scoring with HIT and Assignment Review Policies](Review Policies)
   * [Checking the status of your HITs](HIT Status)
   * [Requester statistics and worker statistics](Statistics)
-* Addressing common issues
+* Common use cases
   * [Reversing A Rejected Assignment](Reversing-A-Rejected-Assignment)
   * [Paying Workers for Unsubmitted HITs](Paying-Workers-for-Unsubmitted-HITs)
   * [Connecting MTurk to off-site survey tools](Surveys)
