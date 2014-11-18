@@ -35,7 +35,7 @@ If you want to test this notification (i.e., see whether it is working as expect
 SendTestEventNotification(a, test.event.type="HITExpired")
 ```
 
-This should trigger an email to the specified account, which looks something like:
+This should trigger an email from `mturk-noreply@amazon.com` with a subject line containing `Your Event Notification` to the specified account, which looks something like:
 
 ```
 Greetings from Amazon Mechanical Turk,
@@ -87,16 +87,9 @@ A window will popup asking you to configure this permission. You need to grant M
  - Set **Principal** to `arn:aws:iam::755651556756:user/MTurk-SQS`
  - Set **Actions** to `SendMessage`
 
-Then click **Add Conditions (optional)** and setup the following details:
+Leave everything else as-is. The result should be something like the following:
 
- - Set **Qualifier** to `None` (the default)
- - Set **Condition** to `StringEquals` (the default)
- - Set **Key** to `aws:SecureTransport`
- - Set **Value** to `true`
-
-The result should be something like the following:
-
-![MTurk Permission](http://i.imgur.com/KbrmfMg.png)
+![MTurk Permission](http://i.imgur.com/enH2sDb.png)
 
 Click **Add Permission** and confirm on the popup window by clicking **Yes, Add Condition**.
 
@@ -106,6 +99,8 @@ It is now possible to send notifications to this queue using MTurkR. The process
 
 ![Queue URL](http://i.imgur.com/MuBRPKu.png)
 
+You then include this URL as the value of `destination` in `GenerateNotification`. Note that you also need to specify `transport = "SQS"` rather than the default `transport = "Email"` (as seen above). Otherwise the code is identical:
+
 ```r
 hittype <- 
 RegisterHITType(title="Example 1",
@@ -114,7 +109,7 @@ RegisterHITType(title="Example 1",
                 duration=seconds(hours=1), 
                 keywords="example")
 
-b <- GenerateNotification("https://sqs.us-east-1.amazonaws.com/920667304251/MTurkR", "SQS", event.type = "HITExpired")
+b <- GenerateNotification("https://sqs.us-east-1.amazonaws.com/1234567890/MTurkR", "SQS", event.type = "HITExpired")
 SetHITTypeNotification(hit.type = hittype$HITTypeId, 
                        notification = b,
                        active = TRUE)
@@ -126,6 +121,12 @@ You can then test this notification using `SendTestEventNotification`:
 SendTestEventNotification(b, test.event.type="HITExpired")
 ```
 
-You will then be able to see the resulting notification in your SQS queue:
+You will then be able to see the resulting notification in your SQS queue. You can then view notifications by clicking **Queue Actions** at the top of the main queue page and selecting **View/Delete Messages**:
 
-![Notification in Queue]()
+![Notification in Queue](http://i.imgur.com/fA7XpLr.png)
+
+You will then see a list of notifications. You can click **More Details** on each notification item to see the details of the notification:
+
+![Notifications Details](http://i.imgur.com/xZFb1jn.png)
+
+The contents are similar to the details that were reported in the email notification example. Of course, viewing the notifications in this format is probably not very helpful. But, using SQS means you would have programmatic access to all notifications via [the SQS API](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/Welcome.html).
