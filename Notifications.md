@@ -73,7 +73,7 @@ An alternative to email notifications uses the [Amazon Simple Queue Service (SQS
 
 Setting up SQS notifications is similar to email notifications. Indeed, the same functions are used, but there is a bit of additional work required to setup an SQS queue to receive those notifications. [This tutorial from AWS provides some details](http://docs.aws.amazon.com/AWSMechTurk/latest/AWSMturkAPI/ApiReference_NotificationReceptorAPI_SQSTransportArticle.html).
 
-Begin by visiting [the SQS console](https://console.aws.amazon.com/sqs/). If it's your first time logging in, you'll see a screen like the following asking you to "Create New Queue":
+Begin by visiting [the SQS console](https://console.aws.amazon.com/sqs/). If it's your first time logging in, you'll see a screen like the following asking you to **Create New Queue**:
 
 ![Create SQS Queue](http://i.imgur.com/WX5jXp6.png)
 
