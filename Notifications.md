@@ -77,11 +77,11 @@ Begin by visiting [the SQS console](https://console.aws.amazon.com/sqs/). If it'
 
 ![Create SQS Queue](http://i.imgur.com/WX5jXp6.png)
 
-A window will popup asking you to enter a name for the queue. Some additional options can be specified, but are safe to ignore. This will create a new queue that you can further configure. At the bottom of the new screen, select the "Permissions" tab and click the "Add a Permission" button:
+A window will popup asking you to enter a name for the queue. In this example, we'll call the queue "MTurkR". Some additional options can be specified, but are safe to ignore. This will create a new queue that you can further configure. At the bottom of the new screen, select the **Permissions** tab and click the **Add a Permission** button:
 
 ![Add Permission](http://i.imgur.com/j9xxDdE.png)
 
-A window will popup asking you to configure this permission. You need to grant MTurk permission to send notifications to this queue on your behalf. Specifically, you want to setup the following options:
+A window will popup asking you to configure this permission. You need to grant the MTurk service permission to send notifications to this queue on your behalf. Specifically, you want to setup the following options:
 
  - Set **Effect** to `Allow`
  - Set **Principal** to `arn:aws:iam::755651556756:user/MTurk-SQS`
@@ -95,7 +95,7 @@ Click **Add Permission** and confirm on the popup window by clicking **Yes, Add 
 
 Your SQS queue is now created. Note that you can send all notifications for all HITTypes to the same queue, or you can setup different queues for different HITTypes. This is up to you.
 
-It is now possible to send notifications to this queue using MTurkR. The process works the same as sending email notifications, except you need to find the URL for your queue which you will specify instead of an email address in `GenerateNotification`. You can find this at the bottom of your main queue page:
+It is now possible to use MTurkR to configure notifications to be sent to this queue. The process works the same as sending email notifications, except you need to find the URL for your queue which you will specify instead of an email address in `GenerateNotification`. You can find this at the bottom of your main queue page:
 
 ![Queue URL](http://i.imgur.com/MuBRPKu.png)
 
