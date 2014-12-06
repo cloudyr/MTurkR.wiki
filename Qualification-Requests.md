@@ -16,10 +16,209 @@ QualificationTypes vary by whether they are "requestable" and what, if any, Qual
 
 Any time a requester creates a requestable QualificationType, workers can initiate Qualification Requests to the requester. These requests are not visible in the Requester User Interface, but will accumulate over time, particularly if a given QualificationType is attached to a currently available HITType. The remainder of the tutorial shows how to handle Qualification Requests (for scenarios 1 and 3, above) using MTurkR.
 
-## Handling Qualification Requests using MTurkR ##
+## Qualification Requests using MTurkR ##
 
-Coming soon...
+Let's start by creating a QualificationType that is requestable.
 
-## Handling Qualification Requests using the MTurkR Graphical Interface ##
+```R
+qual <- CreateQualificationType(name="A QualificationType Demonstration",
+           description="This qualification is for demonstration purposes",
+           status = "Active")
+```
+
+This will return a dataframe as object `qual` that contains details about the newly created QualificationType. If we visit the MTurk worker site and search for "A QualificationType Demonstration", this Qualification will show up as requestable (by default):
+
+![Requestable Qualification](http://i.imgur.com/9ZQeYqb.png)
+
+The QualificationType shows us with the Title and Description fields we supplied above. (If any of the features of the QualificationType were incorrect, we can use `UpdateQualificationType` to change, e.g., the title or description.)
+
+As we can see, no users have this Qualification. The details for the Qualification also say:
+
+> Retake Delay:	This Qualification cannot be retaken once requested.
+
+This means that a worker can only request the Qualification one time. If we set a period of time (in seconds) for the optional `retry.delay` option in `CreateQualificationType`, workers will be able to re-request a Qualification after the specified amount of time has passed. This may be appropriate if the QualificationType includes a Qualification Test and you want to allow workers more than one chance to pass the test.
+
+With the QualificationType created and visible, we can then use `GetQualificationRequests` to retrieve any Qualification Requests that workers have initiated for this Qualification:
+
+```R
+GetQualificationRequests(qual$QualificationTypeId)
+## 0 Requests Retrieved
+## [1] QualificationRequestId QualificationTypeId    SubjectId              SubmitTime             Answer                
+## <0 rows> (or 0-length row.names)
+```
+
+As we can see in this example, there are no requests. Note: If we call `GetQualificationRequests` with no arguments, it will return requests for all QualificationTypes instead of just for this QualificationType.
+
+Back on the worker site, a worker can initiate a Qualification Request by clicking **Request this Qualification**. Because the QualificationType does not include a Test, workers will see a page like the following:
+
+![Request Qualification Screen](http://i.imgur.com/QLWwyTn.png)
+
+By clicking **Continue**, the worker's request will be submitted and they will be taken back to the HIT tab and shown a confirmation message:
+
+![Qualification Request Confirmation](http://i.imgur.com/VX02abT.png)
+
+This means we can go back to R and see if we've received the Qualification Request:
+
+```R
+requests <- GetQualificationRequests(qual$QualificationTypeId)
+## 1 Requests Retrieved
+requests
+##           QualificationRequestId            QualificationTypeId      SubjectId           SubmitTime Answer
+## 2 3NDIBRFPIG65K4ZB2M4YXZ497CZETM 3386SE2C9GAP5V0TW3YRS9PNK8NVP3 A1RO9UJNWXMU65 2014-12-06T14:17:59Z   <NA>
+```
+
+The output from MTurkR shows that `QualificationRequestId`, which is the identifier for this worker's request of this particular QualificationType. The details also include the `QualificationTypeId` for the Qualification, the worker's WorkerId (listed as `SubjectId` due to an inconsistency in Amazon's language), and the time the request was submitted. (Note: If the QualificationType involved a test, details of the worker's test answers would be included as well.)
+
+We then have two options: we can either *grant* the request or *reject* the request. Both are simple.
+
+
+### Granting a Request ###
+
+To grant the request, we simply pass the `QualificationRequestId` to `GrantQualification` along with a `values` option specifying what value the worker should receive for the Qualification:
+
+```R
+GrantQualification(requests$QualificationRequestId[1], values = 100)
+## 1: Qualification (3NDIBRFPIG65K4ZB2M4YXZ497CZETM) Granted
+##           QualificationRequestId Value Valid
+## 1 3NDIBRFPIG65K4ZB2M4YXZ497CZETM   100  TRUE
+```
+
+The output from MTurkR will confirm with the operation succeeded. The worker will then receive an email automatically indicating that their request has been granted. It will look something like:
+
+```
+Greetings from Amazon Mechanical Turk,
+
+You have been granted the following Qualification:
+ - A QualificationType Demonstration, with a score of "100"
+
+Qualifications you earn allow you to complete new kinds of HITs.  Each Qualification has a score associated with it.  You can complete HITs for which you have the required Qualifications and a sufficiently high score.
+
+To begin working on HITs requiring the Qualifications you possess, click on the link below:
+https://www.mturk.com/mturk/findhits?match=true
+
+To view all of your Amazon Mechanical Turk Qualifications, please visit the page below:
+https://www.mturk.com/mturk/findquals?earned=true
+
+Sincerely,
+Amazon Mechanical Turk
+https://www.mturk.com
+410 Terry Avenue North
+SEATTLE, WA 98109-5210 USA
+```
+
+And back on the worker site, the worker can click on the Qualifications tab and click **Qualifications Assigned to You** to see that they have been granted the Qualification:
+
+![Qualifications Assigned To Me](http://i.imgur.com/44UpZYo.png)
+
+
+If you need to change the worker's score on the Qualification, use `UpdateQualificationScore`:
+
+```R
+UpdateQualificationScore(requests$QualificationTypeId[1], requests$SubjectId[1], 50)
+## 1: Qualification Score for Worker A1RO9UJNWXMU65 updated to 50
+## 1 Qualification Scores Updated
+##              QualificationTypeId       WorkerId Value Valid
+## 1 3386SE2C9GAP5V0TW3YRS9PNK8NVP3 A1RO9UJNWXMU65    50  TRUE
+```
+
+To revoke a worker's Qualification, simply use `RevokeQualification`:
+
+```R
+RevokeQualification(requests$QualificationTypeId[1], requests$SubjectId[1])
+##         WorkerId            QualificationTypeId Reason Valid
+## 1 A1RO9UJNWXMU65 3386SE2C9GAP5V0TW3YRS9PNK8NVP3         TRUE
+```
+
+The worker will, again, receive an email describing the revocation:
+
+```
+Greetings from Amazon Mechanical Turk,
+
+One of your Qualifications has been revoked by the Requester who maintains the Qualification.  Please see details about the Qualification below.
+
+Qualification Revoked: A QualificationType Demonstration
+Requester: Thomas J. Leeper
+Grant Date: December 6, 2014
+Revoke Date: December 6, 2014
+Revoke Reason: Requester did not give a reason
+
+You may request the Qualification again on or after December 6, 2014.  For more information about Qualifications, please see the FAQ:
+
+https://www.mturk.com/mturk/help?helpPage=main
+
+Sincerely,
+Amazon Mechanical Turk
+https://www.mturk.com
+410 Terry Avenue North
+SEATTLE, WA 98109-5210 USA
+```
+
+### Rejecting a Request ###
+
+To reject the request, we simply use `RejectQualification`:
+
+```R
+RejectQualification(requests$QualificationRequestId[1])
+## 1: Qualification (3HI1N53U00I246G92V78KKP071K6KN) Rejected
+##           QualificationRequestId Reason Valid
+## 1 3HI1N53U00I246G92V78KKP071K6KN   <NA>  TRUE
+```
+
+When rejecting a request, we can optionally specify a `reason` option, which is a message (max 1024 characters) that will be passed on to the worker explaining the rejection. As when granting a Qualification request, the worker will receive an email indicating that their request has been rejected that looks something like:
+
+```
+Greetings from Amazon Mechanical Turk,
+
+One of your Qualification requests has been rejected by the Requester who maintains the Qualification.  Please see details about the Qualification request below.
+
+Qualification Rejected: A QualificationType Demonstration
+Requester: Thomas J. Leeper
+Request Date: December 6, 2014
+Rejection Date: December 6, 2014
+Rejection Reason:
+
+You may request the Qualification again on or after December 6, 2014.  For more information about Qualifications, please see the FAQ:
+
+https://www.mturk.com/mturk/help?helpPage=main
+
+Sincerely,
+Amazon Mechanical Turk
+https://www.mturk.com
+410 Terry Avenue North
+SEATTLE, WA 98109-5210 USA
+```
+
+If the QualificationType was configured with a retry delay, the worker will be able to re-request the Qualification after the specified period of time has passed.
+
+If for some reason you accidentally reject a Qualification request, it is not possible to use `GrantQualification` to correct the mistake. Instead you need to use `AssignQualification` (using the QualificationTypeId for the QualificationType) to assign a particular score to the worker:
+
+```R
+AssignQualification(requests$QualificationTypeId[1], requests$SubjectId[1], 100)
+## Qualification (3386SE2C9GAP5V0TW3YRS9PNK8NVP3) Assigned to worker A1RO9UJNWXMU65
+##         WorkerId            QualificationTypeId Value Notified Valid
+## 1 A1RO9UJNWXMU65 3386SE2C9GAP5V0TW3YRS9PNK8NVP3   100    FALSE  TRUE
+```
+
+When assigning Qualifications in this way, the default behavior is to not email the worker. If you'd like to email the worker, simply set the `notify = TRUE` option in `AssignQualification`. The result will be an email to the worker that looks like the following:
+
+```
+Greetings from Amazon Mechanical Turk,
+
+You are receiving this email because a requester has granted you the following qualification:
+
+Qualification:        A QualificationType Demonstration
+Requester:            Thomas J. Leeper
+Qualification Value:  100
+
+For more information about this qualification, please contact the requester directly.
+
+Sincerely,
+Amazon Mechanical Turk
+https://www.mturk.com
+410 Terry Avenue North
+SEATTLE, WA 98109-5210 USA
+```
+
+## Qualification Requests using the MTurkR Graphical Interface ##
 
 Coming soon...
