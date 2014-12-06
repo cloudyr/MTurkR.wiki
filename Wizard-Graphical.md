@@ -111,7 +111,7 @@ The **Qualifications** menu allows you to perform some operations related to cre
 
 4. **Dispose a QualificationType**: This option opens a dialog that will allow you to dispose of a QualificationType and all associated worker qualification scores.
 
-5. **Get Qualification Requests**: Once a QualificationType is registered on MTurk, workers have the ability to request it. This option opens an interactive dialog that will allow you to view requests from workers for a specific QualificationType and further allow you to grant or reject those requests.
+5. **Get Qualification Requests**: Once a QualificationType is registered on MTurk, workers have the ability to request it. This option opens an interactive dialog that will allow you to view requests from workers for a specific QualificationType and further allow you to grant or reject those requests. [See the Qualification Requests page for details on the use of this tool](https://github.com/leeper/MTurkR/wiki/Qualification-Requests#qualification-requests-using-the-mturkr-graphical-interface).
 
 6. **Get Worker(s) By Qualification**: This option will open a dialog that will allow you to retrieve all workers with a specified Qualification.
 
