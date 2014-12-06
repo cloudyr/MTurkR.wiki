@@ -16,6 +16,11 @@ QualificationTypes vary by whether they are "requestable" and what, if any, Qual
 
 Any time a requester creates a requestable QualificationType, workers can initiate Qualification Requests to the requester. These requests are not visible in the Requester User Interface, but will accumulate over time, particularly if a given QualificationType is attached to a currently available HITType. The remainder of the tutorial shows how to handle Qualification Requests (for scenarios 1 and 3, above) using MTurkR.
 
+Note: An important thing to remember about Qualification Requests is that they operate independently of your actions as a request to assign, update, or revoke Qualifications manually. As [Amazon's MTurk documentation notes](http://docs.aws.amazon.com/AWSMechTurk/latest/AWSMturkAPI/ApiReference_AssignQualificationOperation.html):
+
+> AssignQualification does not affect any pending Qualification requests for the Qualification by the Worker. If you assign a Qualification to a Worker, then later grant a Qualification request made by the Worker, the granting of the request may modify the Qualification score. To resolve a pending Qualification request without affecting the Qualification the Worker already has, reject the request with the RejectQualificationRequest operation.
+
+
 ## Qualification Requests using MTurkR ##
 
 Let's start by creating a QualificationType that is requestable.
