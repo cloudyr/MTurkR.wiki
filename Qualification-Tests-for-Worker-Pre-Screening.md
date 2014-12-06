@@ -1,5 +1,7 @@
 It is sometimes needed to pre-screen workers based on demographics in order to restrict workers' access to a particular HIT or HITs. This page describes, through an extended example use case, how to use Qualification Tests and AnswerKeys to assign different Qualification scores to workers based on demographics and then use that Qualification score to provide access to different HITs (i.e., to create demographically stratified HITs).
 
+This page describes how to use an AnswerKey to automatically score a Qualification Test. If you'd prefer to manually score the Qualification Tests, follow all the details here but leave out the AnswerKey. You can then read the tutorial on [Qualification Requests](Qualification-Requests) to learn how to view, grant, and reject Qualification Requests.
+
 ## Example Use Case: Ideological Pre-Screening ##
 
 Our purpose was to create a Qualification that would qualify MTurk workers to take one of three versions of nearly identical HITs based on their ideology. We wanted to get equal numbers of liberals, conservatives, and moderates in our final survey, so pre-screening workers for their ideology using a Qualification Test allows us to control how many liberals, conservatives, and moderates have access to the HIT. Specifically, once enough, e.g., liberals have completed the study, we can close the HIT that is accessible to liberals while leaving open the two other HITs that are accessible to conservatives and moderates, respectively. As should be clear, any given worker can therefore only complete one of the HITs.
