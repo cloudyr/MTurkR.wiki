@@ -221,4 +221,61 @@ SEATTLE, WA 98109-5210 USA
 
 ## Qualification Requests using the MTurkR Graphical Interface ##
 
-Coming soon...
+To create a QualificationType in the wizard (as we did above, on the command line), simply navigate to the **Qualifications** tab and select **Create a Qualification Type**:
+
+![](http://i.imgur.com/Qkg4wZZ.png)
+
+A window will popup allowing you to specify various options for the QualificationType. The required fields are **Name**, **Description**, and **Status**. Clicking **OK** will create the QualificationType:
+
+![Create Qualification Type](http://i.imgur.com/8mIWy9a.png)
+
+To manage Qualification Requests using the MTurkR graphical wizard, simply initiate the wizard using `mturkr.wizard()`, navigate to the **Qualifications** tab, and select **Get Qualification Requests**:
+
+![MTurkR Wizard](http://i.imgur.com/CcIGUDM.png)
+
+This will open a series of windows. The most important of these is labeled **Set QualificationType**. This window contains a single field allowing you to enter the `QualificationTypeId` of the QualificationType you just created (or any other QualificationType):
+
+![Set QualificationTypeId](http://i.imgur.com/bZIlD4V.png)
+
+If you don't know this number (and you probably wouldn't know it), you can press **Search for QualificationTypes**. This will open a small window allowing you to search among the QualificationTypes you've created:
+
+![Search QualificationTypes](http://i.imgur.com/NQQeNb7.png)
+
+You can press **OK** without specifying any options. This will then open yet another window that lists all of your QualificationTypes by name and QualificationTypeId:
+
+![Qualification Types List](http://i.imgur.com/88XrbTQ.png)
+
+Select the QualificationType that you want to manage requests for, and click **OK**. The window will close and the QualificationTypeId field in the **Set QualificationType** window will be populated appropriated:
+
+![Populated field](http://i.imgur.com/qhhgr3e.png)
+
+By pressing **OK**, this window will close and you will be taken back to the **Qualification Requests** window. It will automatically be populated with any open requests. If there are none, you'll see something like:
+
+![No requests](http://i.imgur.com/muWBqTl.png)
+
+On the other hand, if there are an pending requests, they'll be listed individually. To view any details of the request (for example, answers to a Qualification Test), simply select the request from the list and press **View Selected**. Details, if any, will be printed to the console:
+
+![View request](http://i.imgur.com/KPpsH0F.png)
+
+### Granting a Request ###
+
+To grant a request, simply select it and then press **Grant Selected**. A small window will open allowing you to enter a score for the Qualification. Pressing **OK** will grant the request with the specified score:
+
+![Assign Value](http://i.imgur.com/0y0cBOp.png)
+
+The list of requests will then be changed to reflect that the request has been granted:
+
+![Granted](http://i.imgur.com/zQJ5PnY.png)
+
+
+### Rejecting a Request ###
+
+To reject a request, simply select it and then press **Reject Selected**. A small window will open allowing you to enter an optional rejection reason. Pressing **OK** will reject the request:
+
+![Reject Request](http://i.imgur.com/yQynH8x.png)
+
+The worker will be notified via email of the rejection and the list of requests will be modified to reflect that the request has been rejected:
+
+![Rejected](http://i.imgur.com/DBnNd3h.png)
+
+As you can see, managing Qualification Requests will the graphical wizard is extremely simple and requires almost no programming knowledge.
