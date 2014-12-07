@@ -283,13 +283,14 @@ This option opens up a large menu of subsequent options that all relate to Quali
 What would you like to do? 
 
 1: Get Worker(s) By Qualification
-2: Get a Qualification Score
-3: Update Worker(s) Qualification Score
-4: Create a QualificationType
-5: Update a QualificationType
-6: View a QualificationType
-7: Search QualificationTypes
-8: List Built-In QualificationTypes
+2: Assign a Qualification
+3: Get a Qualification Score
+4: Update Worker(s) Qualification Score
+5: Create a QualificationType
+6: Update a QualificationType
+7: View a QualificationType
+8: Search QualificationTypes
+9: List Built-In QualificationTypes
 ```
 
 These options are intended for more advanced users who are interested in creating QualificationTypes, granting those Qualifications to workers, and managing qualifications.
