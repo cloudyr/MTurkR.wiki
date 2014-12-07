@@ -24,7 +24,7 @@ newqual <- CreateQualificationType(name="A new coding test 2",
 
 Here are the contents of the `questionform_example.xml` file:
 
-```
+```XML
 <QuestionForm xmlns="http://mechanicalturk.amazonaws.com/AWSMechanicalTurkDataSchemas/2005-10-01/QuestionForm.xsd">
     <Overview>
         <Title>Please read the following passage and answer the questions below based upon what you read.</Title>
@@ -125,7 +125,7 @@ Here are the contents of the `questionform_example.xml` file:
 
 And here are the contents of the `answerkey_example.xml` file:
 
-```
+```XML
 <AnswerKey xmlns="http://mechanicalturk.amazonaws.com/AWSMechanicalTurkDataSchemas/2005-10-01/AnswerKey.xsd">
     <Question>
         <QuestionIdentifier>question1</QuestionIdentifier>
