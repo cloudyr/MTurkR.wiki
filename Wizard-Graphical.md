@@ -113,13 +113,15 @@ The **Qualifications** menu allows you to perform some operations related to cre
 
 5. **Get Qualification Requests**: Once a QualificationType is registered on MTurk, workers have the ability to request it. This option opens an interactive dialog that will allow you to view requests from workers for a specific QualificationType and further allow you to grant or reject those requests. [See the Qualification Requests page for details on the use of this tool](https://github.com/leeper/MTurkR/wiki/Qualification-Requests#qualification-requests-using-the-mturkr-graphical-interface).
 
-6. **Get Worker(s) By Qualification**: This option will open a dialog that will allow you to retrieve all workers with a specified Qualification.
+6. **Assign Qualification to Worker(s)**: This option allows you to assign a Qualification score to one or more workers.
 
 7. **Get Worker Score(s)**: This option will open a dialog that will allow you to retrieve workers' scores for a specified QualificationType.
 
 8. **Update Worker Score(s)**: This option opens a dialog that will allow you to assign specific Qualification scores to specific workers using their WorkerId.
 
-9. **List Built-In QualificationTypes**: This option will print the list of built-in QualificationTypes that exist as part of the MTurk system.
+9. **Get Worker(s) By Qualification**: This option will open a dialog that will allow you to retrieve all workers with a specified Qualification.
+
+10. **List Built-In QualificationTypes**: This option will print the list of built-in QualificationTypes that exist as part of the MTurk system.
 
 
 ## Help ##
