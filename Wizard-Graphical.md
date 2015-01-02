@@ -69,7 +69,7 @@ The **Assignments** menu allows you to perform some operations related to retrie
 
 !["Assignments" menu](http://i.imgur.com/g5G4CFV.png)
 
-1. **Get Assignment(s)**: This option cascades a submenu providing options to retrieve assignments individually (by their AssignmentId), or in groups (by HITId or HITTypeId).
+1. **Get Assignment(s)**: This option cascades a submenu providing options to retrieve assignments individually (by their AssignmentId), or in groups (by HITId, HITTypeId, or Annotation/Batch).
 
 2. **Get ReviewResults for HIT**: If your HIT includes a [ReviewPolicy](Review-Policies), this option will allow you to retrieve the results of that ReviewPolicy.
 
