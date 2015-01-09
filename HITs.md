@@ -17,6 +17,8 @@ The confusing part of this is that there are four different ways to specify the 
  3. An ExternalQuestion data structure (essentially just a link to another website that is designed to handle receiving a redirect from MTurk)
  4. A HITLayoutId (a code referring to a HIT template created in the RUI)
 
+The [Amazon Mechanical Turk blog](http://mechanicalturk.typepad.com/blog/2014/11/helpful-blog-posts-to-help-you-design-your-hits.html) includes some advice on how to effectively design HITs, regardless of which of these methods you use.
+
 The easiest of these methods is 4, which involves setting up a HIT template in the requester user interface and then accessing its HITLayoutId. The other methods require manually creating some kind of question content, but provide an array of flexibility.
 
 The QuestionForm method is the most restrictive because it involves use of a relatively strict and limited XML schema.
