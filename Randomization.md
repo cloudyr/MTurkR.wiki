@@ -64,84 +64,84 @@ document.write("<a href=\"" + surveylink + "\">Complete this survey</a><br />");
 
 ## Example: Nonrandom content display based on WorkerId ##
 
-```javascript
-<script type="text/javascript">
-// DEFINE FUNCTION TO EXTRACT PARAMETERS FROM URL
-function turkGetParam( name ) { 
-  var regexS = "[\?&]"+name+"=([^&#]*)"; 
-  var regex = new RegExp( regexS ); 
-  var tmpURL = fullurl; 
-  var results = regex.exec( tmpURL ); 
-  if( results == null ) { 
-    return ""; 
-  } else { 
-    return results[1];    
-  } 
-}
+```html
+<form name='mturk_form' method='post' id='submitform' action='https://www.mturk.com/mturk/externalSubmit'>
+    <input type='hidden' value='' name='assignmentId' id='assignmentId' />
+    <input type='hidden' value='' name='nonrandom' id='nonrandom' />
+    <script>
+        /* function to extract parameters from URL */
+        function turkGetParam( name ) { 
+          var regexS = "[\?&]"+name+"=([^&#]*)"; 
+          var regex = new RegExp( regexS ); 
+          var tmpURL = fullurl; 
+          var results = regex.exec( tmpURL ); 
+          if( results == null ) { 
+            return ""; 
+          } else { 
+            return results[1];    
+          } 
+        }
 
-// THIS IS THE LINE TO CAPTURE THE ACTUAL URL:
-var fullurl = window.location.href;
+        /* THIS IS THE LINE TO CAPTURE THE ACTUAL URL: */
+        var fullurl = window.location.href;
 
-// ASSIGNS THE URL PARAMETERS TO JAVASCRIPT VARIABLES
-var assign = turkGetParam('assignmentId');
-var hit = turkGetParam('hitId');
-var worker = turkGetParam('workerId');
+        /* ASSIGNS THE URL PARAMETERS TO JAVASCRIPT VARIABLES */
+        var assign = turkGetParam('assignmentId');
+        var hit = turkGetParam('hitId');
+        var worker = turkGetParam('workerId');
 
-// WHAT TO DO IF THE WORKER IS PREVIEWING THE HIT
-if(assign=="ASSIGNMENT_ID_NOT_AVAILABLE")
-    {
-    document.write("<p style='font-weight:bold;text-align:center;'>Link will become available once you accept the HIT.</p>");
-    }
-else {
-// THE BELOW NON-RANDOMIZES INTO A TREATMENT CONDITION, BASED UPON workerId; IT IS CALLED AT PAGE onload
-// BELOW CODE CONVERTS LAST DIGIT OF workerId INTO ASCII IN 48-57,65-90,97-122 (62 alnum characters):
-var ascii = worker.charCodeAt(worker.length-1);
-// BELOW CODE CONVERTS ASCII CODE TO A VARIABLE j ON 1-62 SCALE
-var j;
-if (ascii <=57) {
-    j = ascii-47;
-    }
-else if (ascii <=90) {
-    j = ascii-54;
-    }
-else {
-    j = ascii-60;
-    }
-// BELOW CODE CONVERTS THE RESCALED j INTO PRE-DEFINED TREATMENT GROUPS
-// CONVERSION WILL DEPEND ON NUMBER OF CONDITIONS AND HOW j (AND LAST LETTER OF WORKERID) TRANSLATES INTO A CONDITION
-if (j>=1 && j<10) {
-    i = 0;
-    }
-else if (j>=10 && j<20) {
-    i = 1;
-    }
-else if (j>=20 && j<30) {
-    i = 2;
-    }
-else if (j>=30 && j<40) {
-    i = 3;
-    }
-else if (j>=40 && j<50) {
-    i = 4;
-    }
-else if (j>=50 && j<60) {
-    i = 5;
-    }
-else {
-    i = 5;	// Have to deal with the remainder somehow
-    }
-// BELOW CODE GENERATES NONRANDOM TREATMENT CONDITION
-var ntext = new Array ();
-ntext[0] = "Test0"; // THE NUMBER OF VALUES HERE DEPENDS ON NUMBER OF CONDITIONS
-ntext[1] = "Test1";
-ntext[2] = "Test2";
-ntext[3] = "Test3";
-ntext[4] = "Test4";
-ntext[5] = "Test5";
-// RECORDS THE NON-RANDOMIZATION IN A HIDDEN FORM FIELD
-document.getElementById("nonrandom").value = ntext[i];
-// DISPLAY RANDOMIZED LINK
-var surveylink = new String("http://www.test.com/" + ntext[i]);
-document.write("<a href=\"" + surveylink + "\">Complete this survey</a><br />");
-</script>
+        if(assign=="ASSIGNMENT_ID_NOT_AVAILABLE")
+            {
+            document.write("<p style='font-weight:bold;text-align:center;'>The link is only available once you accept the HIT.</p>");
+            }
+        else
+            {
+            // THE BELOW NON-RANDOMIZES INTO A TREATMENT CONDITION, BASED UPON workerId
+            // FIRST MAKE workerId UPPERCASE
+            // CONVERTS LAST LETTER/DIGIT OF workerId INTO ASCII IN 48-57,65-90 (36 alnum characters):
+            var ascii = worker.toUpperCase().charCodeAt(worker.length-1);
+            // BELOW CODE CONVERTS ASCII CODE TO A VARIABLE j ON 1-36 SCALE
+            var j;
+            if (ascii <=57) {
+                j = ascii-47;
+                }
+            else {
+                j = ascii-54;
+                }
+            // TRANSLATE DIGIT INTO A CONDITION NUMBER
+            if (j>=1 && j<8) {
+                i = 4;
+                }
+            else if (j>=8 && j<15) {
+                i = 3;
+                }
+            else if (j>=15 && j<22) {
+                i = 2;
+                }
+            else if (j>=22 && j<30) {
+                i = 1;
+                }
+            else if (j>=30 && j<36) {
+                i = 0;
+                }
+            else {
+                i = 0;
+                }
+            var sid = new Array ();
+            sid[0] = "surveyid1";
+            sid[1] = "surveyid2";
+            sid[2] = "surveyid3";
+            sid[3] = "surveyid4";
+            sid[4] = "surveyid5";
+            
+            document.getElementById("nonrandom").value = sid[i];
+            document.getElementById('assignmentId').value = assign;
+            var surveylink = new String("http://aarhus.eu.qualtrics.com/SE/?SID=" + sid[i] + "&workerId=" + worker + "&assignmentId=" + assign);
+            
+            // DISPLAY LINK
+            document.write("<p style='font-weight:bold;text-align:center;'><a href=\"" + surveylink + "\" target=\"_blank\">Complete the Survey Here!</a></p><br />");
+            document.write("<p>Please enter the completion code from last page of the survey here:&nbsp;&nbsp;&nbsp;<input type='text' id='complete' name='complete' />&nbsp;&nbsp;&nbsp;<input type='submit' id='submitButton' value='Submit' /></p>");
+            }
+    </script>
+</form>
 ```
