@@ -12,7 +12,7 @@ Some code examples for both of these strategies is included below.
 
 ```javascript
 <script type="text/javascript">
-// DEFINE FUNCTION TO EXTRACT PARAMETERS FROM URL
+/* DEFINE FUNCTION TO EXTRACT PARAMETERS FROM URL */
 function turkGetParam( name ) { 
   var regexS = "[\?&]"+name+"=([^&#]*)"; 
   var regex = new RegExp( regexS ); 
@@ -25,25 +25,25 @@ function turkGetParam( name ) {
   } 
 }
 
-// THIS IS THE LINE TO CAPTURE THE ACTUAL URL:
+/* THIS IS THE LINE TO CAPTURE THE ACTUAL URL: */
 var fullurl = window.location.href;
 
-// ASSIGNS THE URL PARAMETERS TO JAVASCRIPT VARIABLES
+/* ASSIGNS THE URL PARAMETERS TO JAVASCRIPT VARIABLES */
 var assign = turkGetParam('assignmentId');
 var hit = turkGetParam('hitId');
 var worker = turkGetParam('workerId');
 
-// WHAT TO DO IF THE WORKER IS PREVIEWING THE HIT:
+/* WHAT TO DO IF THE WORKER IS PREVIEWING THE HIT: */
 if(assign=="ASSIGNMENT_ID_NOT_AVAILABLE")
     {
     document.write("<p style='font-weight:bold;text-align:center;'>Link will become available once you accept the HIT.</p>");
     }
-// CHECK workerId AGAINST THE LIST OF INELIGIBLE WORKERS
+/* CHECK workerId AGAINST THE LIST OF INELIGIBLE WORKERS */
 else {
-// THE BELOW RANDOMIZES INTO A TREATMENT CONDITION
-// DEPENDING ON THE EXPERIMENT THE "rtext[i]" RANDOMIZATION COULD BE USED TO DO MULTIPLE THINGS
+/* THE BELOW RANDOMIZES INTO A TREATMENT CONDITION */
+/* DEPENDING ON THE EXPERIMENT THE "rtext[i]" RANDOMIZATION COULD BE USED TO DO MULTIPLE THINGS */
 var rtext = new Array ();
-// THE NUMBER OF VALUES HERE DEPENDS ON NUMBER OF CONDITIONS
+/* THE NUMBER OF VALUES HERE DEPENDS ON NUMBER OF CONDITIONS */
 rtext[0] = "Test1";
 rtext[1] = "Test2";
 rtext[2] = "Test3";
@@ -51,11 +51,11 @@ rtext[3] = "Test4";
 rtext[4] = "Test5";
 rtext[5] = "Test6";
 rtext[6] = "Test7";
-// THE MULTIPLIER WILL DEPEND ON THE NUMBER OF CONDITIONS
+/* THE MULTIPLIER WILL DEPEND ON THE NUMBER OF CONDITIONS */
 var i = Math.floor(7*Math.random());
-// RECORDS THE RANDOMIZATION IN A HIDDEN FORM FIELD
+/* RECORDS THE RANDOMIZATION IN A HIDDEN FORM FIELD */
 document.getElementById("random").value = rtext[i];
-// DISPLAY RANDOMIZED LINK
+/* DISPLAY RANDOMIZED LINK */
 var surveylink = new String("http://www.test.com/" + rtext[i]);
 document.write("<a href=\"" + surveylink + "\">Complete this survey</a><br />");
 }
@@ -96,11 +96,12 @@ document.write("<a href=\"" + surveylink + "\">Complete this survey</a><br />");
             }
         else
             {
-            // THE BELOW NON-RANDOMIZES INTO A TREATMENT CONDITION, BASED UPON workerId
-            // FIRST MAKE workerId UPPERCASE
-            // CONVERTS LAST LETTER/DIGIT OF workerId INTO ASCII IN 48-57,65-90 (36 alnum characters):
+            /* THE BELOW NON-RANDOMIZES INTO A TREATMENT CONDITION, BASED UPON workerId
+               FIRST MAKE workerId UPPERCASE
+               CONVERTS LAST LETTER/DIGIT OF workerId INTO ASCII IN 48-57,65-90 (36 alnum characters):
+            */
             var ascii = worker.toUpperCase().charCodeAt(worker.length-1);
-            // BELOW CODE CONVERTS ASCII CODE TO A VARIABLE j ON 1-36 SCALE
+            /* BELOW CODE CONVERTS ASCII CODE TO A VARIABLE j ON 1-36 SCALE */
             var j;
             if (ascii <=57) {
                 j = ascii-47;
@@ -108,7 +109,7 @@ document.write("<a href=\"" + surveylink + "\">Complete this survey</a><br />");
             else {
                 j = ascii-54;
                 }
-            // TRANSLATE DIGIT INTO A CONDITION NUMBER
+            /* TRANSLATE DIGIT INTO A CONDITION NUMBER */
             if (j>=1 && j<8) {
                 i = 4;
                 }
@@ -136,9 +137,9 @@ document.write("<a href=\"" + surveylink + "\">Complete this survey</a><br />");
             
             document.getElementById("nonrandom").value = sid[i];
             document.getElementById('assignmentId').value = assign;
-            var surveylink = new String("http://aarhus.eu.qualtrics.com/SE/?SID=" + sid[i] + "&workerId=" + worker + "&assignmentId=" + assign);
+            var surveylink = new String("http://www.example.com/?SID=" + sid[i] + "&workerId=" + worker + "&assignmentId=" + assign);
             
-            // DISPLAY LINK
+            /* DISPLAY LINK */
             document.write("<p style='font-weight:bold;text-align:center;'><a href=\"" + surveylink + "\" target=\"_blank\">Complete the Survey Here!</a></p><br />");
             document.write("<p>Please enter the completion code from last page of the survey here:&nbsp;&nbsp;&nbsp;<input type='text' id='complete' name='complete' />&nbsp;&nbsp;&nbsp;<input type='submit' id='submitButton' value='Submit' /></p>");
             }
