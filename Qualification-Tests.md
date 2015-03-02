@@ -2,23 +2,23 @@ This page contains example code for how to create MTurk QualificationTypes that 
 
 In this example, workers have to meet a minimum score on the Qualification Test to gain the Qualification. Another use of Qualification Tests is to pre-screen workers (e.g., by demographics) in order to filter them into different HITs. [That use case is described here.](Qualification-Tests-for-Worker-Pre-Screening)
 
-```
+```R
 library("MTurkR")
 
 # load QuestionForm and AnswerKey
-QuestionForm <- paste0(scan(file="questionform_example.xml", what="character", sep="\n"), collapse="")
-AnswerKey <- paste0(scan("answerkey_example.xml", what="character", sep="\n"), collapse="")
+QuestionForm <- paste0(readLines("questionform_example.xml"), collapse = "")
+AnswerKey <- paste0(readLines("answerkey_example.xml"), collapse = "")
 
 # create new QualificationType
-newqual <- CreateQualificationType(name="A new coding test 2",
-	description="Test of coding ability",
-	status="Active",
-	test.duration=seconds(hours=1),
-	test=QuestionForm,
-	answerkey=AnswerKey,
-	validate.test=TRUE,
-	validate.answerkey=TRUE,
-	sandbox=TRUE)
+newqual <- CreateQualificationType(name = "A new coding test",
+             description = "Test of coding ability",
+             status = "Active",
+             test.duration = seconds(hours=1),
+             test = QuestionForm,
+             answerkey = AnswerKey,
+             validate.test = TRUE,
+             validate.answerkey = TRUE,
+             sandbox = TRUE)
 ```
 
 
