@@ -6,8 +6,8 @@ In this example, workers have to meet a minimum score on the Qualification Test 
 library("MTurkR")
 
 # load QuestionForm and AnswerKey
-QuestionForm <- paste0(readLines("questionform_example.xml"), collapse = "")
-AnswerKey <- paste0(readLines("answerkey_example.xml"), collapse = "")
+QuestionForm <- paste0(readLines("questionform_example.xml", warn = FALSE), collapse = "")
+AnswerKey <- paste0(readLines("answerkey_example.xml", warn = FALSE), collapse = "")
 
 # create new QualificationType
 newqual <- CreateQualificationType(name = "A new coding test",
