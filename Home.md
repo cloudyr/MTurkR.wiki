@@ -23,6 +23,7 @@ This wiki is a source of documentation for developers and users who are working 
   * [Paying Workers for Unsubmitted HITs](Paying-Workers-for-Unsubmitted-HITs)
   * [Connecting MTurk to off-site survey tools](Surveys)
   * [Randomizing the content of a HIT](Randomization)
+  * [Dynamically assigning access to HITs](Dynamic-Qualifications)
   * [Multi-wave studies](Panels)
 * Interactive Wizard Documentation
   * [Graphical Wizard](Wizard-Graphical)
