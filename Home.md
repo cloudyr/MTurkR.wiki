@@ -14,7 +14,7 @@ This wiki is a source of documentation for developers and users who are working 
     * [Pre-Screening Workers with Qualification Tests](Qualification-Tests-for-Worker-Pre-Screening)
     * [Handling Qualification Requests](Qualification-Requests)
   * [Contacting Workers](Contact-Workers)
-  * [Using Notifications](Notifications)
+  * [Using Notifications to Monitor HIT Activity](Notifications)
   * [Automatic scoring with HIT and Assignment Review Policies](Review Policies)
   * [Checking the status of your HITs](HIT Status)
   * [Requester statistics and worker statistics](Statistics)
