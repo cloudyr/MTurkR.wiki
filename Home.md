@@ -38,7 +38,7 @@ This wiki is a source of documentation for developers and users who are working 
 * [CRAN Documentation](http://cran.r-project.org/web/packages/MTurkR/MTurkR.pdf)
 * Examples in an introductory article: "[Crowdsourcing with R and the MTurk API](http://polmeth.wustl.edu/methodologist/tpm_v20_n2.pdf)" in *The Political Methodologist* 20(1):2-7.
 * Examples from a blog post by Solomon Messing: "[Streamline Your Mechanical Turk Workflow with MTurkR](http://solomonmessing.wordpress.com/2013/06/24/streamline-your-mechanical-turk-workflow-with-mturkr/)
-
+* Tutorial from Kyle Dropp for running multi-wave panels using Qualtrics: "[Administering Panels on Amazon Mechanical Turk: A Guide to Within-Subjects Experiments](http://www.weebly.com/uploads/1/2/0/9/12094568/panels.pdf)"
 
 ## Places to get help with MTurk ##
 
