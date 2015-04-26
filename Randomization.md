@@ -109,25 +109,9 @@ document.write("<a href=\"" + surveylink + "\">Complete this survey</a><br />");
             else {
                 j = ascii-54;
                 }
-            /* TRANSLATE DIGIT INTO A CONDITION NUMBER */
-            if (j>=1 && j<8) {
-                i = 4;
-                }
-            else if (j>=8 && j<15) {
-                i = 3;
-                }
-            else if (j>=15 && j<22) {
-                i = 2;
-                }
-            else if (j>=22 && j<30) {
-                i = 1;
-                }
-            else if (j>=30 && j<36) {
-                i = 0;
-                }
-            else {
-                i = 0;
-                }
+            /* TRANSLATE DIGIT INTO A CONDITION NUMBER BASED ON NUMBER OF CONDITIONS*/
+            var nconditions = 5;
+            var i = j % nconditions;
             var sid = new Array ();
             sid[0] = "surveyid1";
             sid[1] = "surveyid2";
