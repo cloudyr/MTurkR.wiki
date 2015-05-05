@@ -36,7 +36,7 @@ RegisterHITType(title="10 Question Survey",
                 reward=".20", 
                 duration=seconds(hours=1), 
                 keywords="survey, questionnaire, politics")
-CreateHIT(hit.type=newhittype,
+CreateHIT(hit.type=newhittype$HITTypeId,
           hitlayoutid="23ZGOOGQSCM61T1H5H9U0U00OQWFFU",
           expiration = seconds(1), 
           assignments = 1))
@@ -72,7 +72,7 @@ RegisterHITType(title="10 Question Survey",
                 duration=seconds(hours=1), 
                 keywords="survey, questionnaire, politics")
 eq <- GenerateExternalQuestion(url="https://www.example.com/myhit.html",frame.height="400")
-CreateHIT(hit.type = newhittype, 
+CreateHIT(hit.type = newhittype$HITTypeId, 
           question = eq$string, 
           expiration = seconds(1), 
           assignments = 1)
