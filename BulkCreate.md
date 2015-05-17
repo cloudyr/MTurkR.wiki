@@ -16,7 +16,7 @@ In addition to `BulkCreate`, three additional bulk creation wrapper functions ha
                            keywords = "categorization, image, moderation, category")
         ```
 
-  2. `BulkCreateFromTemplate` can be used to create a set of HITs from a template HTML file, in the style of the Requester User Interface (i.e., the CSV upload feature of the RUI). If you (a) create an HTML file with placeholders for a set of variables (e.g., `${varname}`) and (b) create a data.frame of variable values, this function will create a HIT structure from the template for each row of the data.frame and then create a HIT from each of those completed templates. Here's an example of an HTML template:
+ 2. `BulkCreateFromTemplate` can be used to create a set of HITs from a template HTML file, in the style of the Requester User Interface (i.e., the CSV upload feature of the RUI). If you (a) create an HTML file with placeholders for a set of variables (e.g., `${varname}`) and (b) create a data.frame of variable values, this function will create a HIT structure from the template for each row of the data.frame and then create a HIT from each of those completed templates. Here's an example of an HTML template:
 
         ```HTML
         <!DOCTYPE html>
