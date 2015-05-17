@@ -6,7 +6,9 @@ This wiki is a source of documentation for developers and users who are working 
 * Basic Tutorials
   * [Installing MTurkR](Installation)
     * [Troubleshooting](Troubleshooting)
-  * [Creating HITs](HITs)
+  * Creating HITs
+    * [Creating Single HITs](HITs)
+    * [Bulk HIT Creation](BulkCreate)
   * Qualifications
     * [Using Qualifications as a Soft Worker Block](Qualifications-as-Blocks)
     * [Using Javascript as a Soft Worker Block](Soft-Block-Javascript)
