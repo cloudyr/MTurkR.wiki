@@ -24,6 +24,7 @@ thenewqual <-
 CreateQualificationType(
     name="Auto-Granted Qualification to Prevent Retakes",
     description="This qualification is for people who have worked for me on this task before. It is granted automatically to new workers.",
+    status = 'active',
     keywords="Worked for me before",
     auto = TRUE,
     auto.value = 100)
