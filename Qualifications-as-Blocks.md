@@ -39,7 +39,7 @@ w <- c('Worker1','Worker2','etc.') # a vector containing WorkerIds
 AssignQualification(
     qual = thenewqual$QualificationTypeId,
     workers = w,
-    values = "50")
+    value = "50")
 ```
 
 This will return a dataframe specifying the scores assigned to each worker, so you don't need to store the result.
