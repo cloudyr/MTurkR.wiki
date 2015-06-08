@@ -13,6 +13,7 @@ In addition to `BulkCreate`, three additional bulk creation wrapper functions ha
                            reward = ".05",
                            expiration = seconds(days = 4),
                            duration = seconds(minutes = 5),
+                           auto.approval.delay = seconds(days = 1),
                            keywords = "categorization, image, moderation, category")
         ```
 
@@ -53,6 +54,7 @@ In addition to `BulkCreate`, three additional bulk creation wrapper functions ha
                                reward = ".05",
                                expiration = seconds(days = 4),
                                duration = seconds(minutes = 5),
+                               auto.approval.delay = seconds(days = 1),
                                keywords = "categorization, image, moderation, category")
         ```
 
