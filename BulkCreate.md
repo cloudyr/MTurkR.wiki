@@ -1,3 +1,5 @@
+# Bulk HIT Creation #
+
 The `CreateHIT` function allows a requester to create a single HIT. As of MTurkR v0.6.4, it is also possible to create multiple HITs in a single function call using `BulkCreate`. This function takes multiple `question` values and creates one HIT for each value, using a fixed set of other parameters. While this does not create a ["batch"](Batches) in the sense used by the Requester User Interface, `BulkCreate` requires an `annotation` argument so that all of the HITs can easily be operated on using functions such as `ExpireHIT`, `ExtendHIT`, etc.
 
 In addition to `BulkCreate`, three additional bulk creation wrapper functions have been added:
