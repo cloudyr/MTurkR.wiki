@@ -1,6 +1,6 @@
 # Mimicking the RUI Features #
 
-**MTurkR** supplies many features that the Requester User Interface (RUI) does not offer. But the RUI also has a few features that are hard to emulate in R. This page describes some techniques for mimicking a couple of those features.
+**MTurkR** supplies many features that the Requester User Interface (RUI) does not offer. But the RUI also has a few features that are hard to emulate in R. This page describes some techniques for mimicking a couple of those features. You may also be interested in the [Bulk HIT Creation](BulkCreate) page, which describes how to create multiple HITs from a template (similar to the batch creation feature in the RUI).
 
 ---
 ## Performing MTurkR Operations on RUI Batches ##
