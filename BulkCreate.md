@@ -57,3 +57,17 @@ In addition to `BulkCreate`, three additional bulk creation wrapper functions ha
         ```
 
  3. The final `BulkCreateFromHITLayout` uses the same logic of a template HTML file and an input data.frame. In this workflow, however, the template is created in the Requester User Interface (RUI), the "HITLayoutId" for that template is retrieved from the RUI, and the variable values are passed to the `BulkCreateFromHITLayout` function. You can find [an example of this workflow here](https://github.com/leeper/MTurkR/wiki/Batches#hit-layout-parameter-inputs-and-outputs), which closely mirrors the previous example.
+
+## Some Tips for Bulk HIT Creation ##
+
+1. Test out your batch in the sandbox first using a small number of input values to make sure the code and the HITs themselves work.
+
+2. Use `SufficientFunds()` to estimate the cost of your project. Because HITs created in bulk are likely to be low-paying, it can be hard to estimate the cost of a project yourself due to Amazon's $0.005 minimum per-assignment commission.
+
+3. All the bulk creation functions require an `annotation` argument. This makes it easy to perform operations on the full set of HITs (e.g., `ExtendHIT`, `ExpireHIT`, `GetAssignments`, etc.) using just a single function call (as opposed to calling each function on each individual HIT).
+
+4. Specify the `auto.approval.delay` argument. By default, this is set to 30 days (or `seconds(days = 30)`). Approving each assignment in bulk creation mode will be time consuming because approving each HIT requires a separate API call. Specifying a shorter approval delay will allow the MTurk system to approve the work for you without the need to call `ApproveAssignment` yourself.
+
+5. Performing operations on a bulk creation batch involves a (potentially very large) number of separate API calls. By default, MTurkR records all API calls in a local file (`MTurkRlog.tsv`) in the working directory. You can save some time and avoid this record-keeping by using the global option `options(MTurkR.log = FALSE)` or by passing `MTurkR.log = FALSE` in your bulk creation function. This has the potential to speed up the HIT creation process and other operations performed in bulk.
+
+6. Set aside enough time for code to run. Again, because MTurkR has to make a separate API call for each HIT being created, it can be time consuming to do bulk creation and, especially, to perform any subsequent operation on a batch (such as assignment approval).
