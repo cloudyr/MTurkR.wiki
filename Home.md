@@ -2,7 +2,7 @@ Welcome to **MTurkR** - the open-source R Package that provides access to the [A
 
 This wiki is a source of documentation for developers and users who are working with (or contributing to) the MTurkR project.
 
-![MTurkR Workflow](http://i.imgur.com/JJuVH1P.png)
+![MTurkR Workflow](http://i.imgur.com/LUBSa9z.png)
 
 ## Quick navigation
 * Basic Tutorials
