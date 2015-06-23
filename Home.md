@@ -49,9 +49,11 @@ This wiki is a source of documentation for developers and users who are working 
 
 * The official [Amazon Mechanical Turk Blog](http://mechanicalturk.typepad.com/)
 
+* [mturk tracker](http://www.mturk-tracker.com/#/general) provides statistics about HITs and workers in the MTurk marketplace
+
 * For help from workers, to advertise HITs/recruit workers, or see what MTurk workers are thinking and saying about MTurk visit:
-  * [MTurk Forum](http://mturkforum.com/)
   * [TurkerNation](http://www.turkernation.com/) (also [on Twitter](https://twitter.com/TurkerNational))
+  * [MTurk Forum](http://mturkforum.com/)
   * [MTurkWiki Forum](http://mturkwiki.net/forum/index.php)
   * [The MTurk subreddit](http://www.reddit.com/r/mturk) or [Hits Worth Turking For](http://www.reddit.com/r/HITsWorthTurkingFor/) (also [on Twitter](https://twitter.com/HWTurking4))
   * [mturkgrind](http://www.mturkgrind.com/forum.php) and [its associated subreddit](http://www.reddit.com/r/mturkgrind/)
