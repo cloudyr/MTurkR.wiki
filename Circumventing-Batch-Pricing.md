@@ -1,0 +1,4 @@
+In July 2015, Amazon [increased the price of MTurk HITs](https://requester.mturk.com/pricing) that include 10 or more assignments. In short, MTurk charges an additional 20% commission on top of the base commission when a HIT contains 10 or more assignments. This disproportionately affects academic requesters doing large-n survey-experimental research. This tutorial explains how to post a sequence of HITs with 9 (or fewer) assignments in order to obtain a completed number of assignments greater than 10 without incurring this extra charge.
+
+The basic strategy will be to create a series of HITs, each of which (except for the first) has a QualificationRequirement that prevents workers who have done one of the previous HITs from completing an assignment. The example below implements this as a `repeat` loop in R that is fully self-contained. You may need to modify it for your purposes.
+
