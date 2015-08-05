@@ -12,6 +12,7 @@ This wiki is a source of documentation for developers and users who are working 
     * [Creating Single HITs](HITs)
     * [Bulk HIT Creation](BulkCreate)
     * [HIT Design Considerations](HITDesign)
+    * [Circumventing MTurk Pricing Structure for Large Batches](Circumventing-Batch-Pricing)
   * Qualifications
     * [Using Qualifications as a Soft Worker Block](Qualifications-as-Blocks)
     * [Using Javascript as a Soft Worker Block](Soft-Block-Javascript)
