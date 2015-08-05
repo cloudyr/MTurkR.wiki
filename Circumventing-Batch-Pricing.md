@@ -2,3 +2,72 @@ In July 2015, Amazon [increased the price of MTurk HITs](https://requester.mturk
 
 The basic strategy will be to create a series of HITs, each of which (except for the first) has a QualificationRequirement that prevents workers who have done one of the previous HITs from completing an assignment. The example below implements this as a `repeat` loop in R that is fully self-contained. You may need to modify it for your purposes.
 
+```R
+# set total number of desired assignments
+total <- 1000
+
+# create QualificationType
+qual <- CreateQualificationType(name="Already completed HIT",
+          description="Already completed identical HIT before.",
+          status = "Active")
+# generate QualificationRequirement structure
+qreq <- GenerateQualificationRequirement(qual1$QualificationTypeId, "Exists", "")
+
+# create first HIT
+eq <- GenerateExternalQuestion("https://www.example.com/","400")
+hittype <- RegisterHITType(title = "10 Question Survey",
+                description = "Complete a 10-question survey about news coverage and your opinions",
+                reward = ".20", 
+                duration = seconds(hours = 1), 
+                auto.approval.delay = seconds(days = 1),
+                keywords = "survey, questionnaire, politics")
+hit <- CreateHIT(hit.type = hittype$HITTypeId,
+                 assignments = 9, # IMPORTANT THAT THIS IS <= 9
+                 expiration = seconds(days = 4),
+                 question = eq$string)
+
+# variable to index number of completed assignments
+completed <- 0
+
+# list to store assignments into
+allassigns <- list()
+
+# start the loop
+repeat {
+  g <- GetHIT(hit$HITId, response.group = "HITAssignmentSummary", 
+              verbose = FALSE)$HITs$NumberOfAssignmentsCompleted
+  if (as.numeric(g) == 9) {
+    # retrieve submitted assignments
+    w <- length(a) + 1
+    allassigns[[w]] <- GetAssignments(hit = hit$HITId)
+    
+    # assign blocking qualification to workers who completed previous HIT
+    AssignQualification(qual$QualificationTypeId, allassigns[[w]]$WorkerId, verbose = FALSE)
+
+    # increment number of completed assignments
+    completed <- completed + 9
+    # check if enough assignments have been completed
+    if(completed < total) {    
+      # if not, create another HIT
+      hit <- CreateHIT(hit.type = hittype$HITTypeId,
+                       assignments = 9, # IMPORTANT THAT THIS IS <= 9
+                       expiration = seconds(days = 4),
+                       qual.req = qreq, # this blocks past workers
+                       question = eq$string)
+    } else {
+      # if total met, exit loop:      
+      break
+    }
+  } else {
+    Sys.sleep(30) # TIME (IN SECONDS) TO WAIT BETWEEN CHECKING FOR ASSIGNMENTS
+  }
+}
+
+# get all assignments for all HITs as a data.frame
+## either from `allassigns`:
+m <- do.call("rbind", allassigns)
+## or, with another API call:
+m <- GetAssignments(hit.type = hittype$HITTypeId)
+```
+
+This will run by itself until the total number of assignments is reached.
