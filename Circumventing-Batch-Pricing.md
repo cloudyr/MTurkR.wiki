@@ -10,18 +10,29 @@ total <- 1000
 qual <- CreateQualificationType(name="Already completed HIT",
           description="Already completed identical HIT before.",
           status = "Active")
-# generate QualificationRequirement structure
-qreq <- GenerateQualificationRequirement(qual1$QualificationTypeId, "Exists", "")
+# generate "DoesNotExist" QualificationRequirement structure
+qreq <- GenerateQualificationRequirement(qual1$QualificationTypeId, "DoesNotExist", "")
 
-# create first HIT
-eq <- GenerateExternalQuestion("https://www.example.com/","400")
-hittype <- RegisterHITType(title = "10 Question Survey",
+# create HITType w/o qualification requirement
+hittype1 <- RegisterHITType(title = "10 Question Survey",
                 description = "Something something something",
                 reward = ".20", 
                 duration = seconds(hours = 1), 
                 auto.approval.delay = seconds(days = 1),
                 keywords = "survey, questionnaire")
-hit <- CreateHIT(hit.type = hittype$HITTypeId,
+
+# create HITType w/ qualification requirement
+hittype2 <- RegisterHITType(title = "10 Question Survey",
+                description = "Something something something",
+                reward = ".20", 
+                duration = seconds(hours = 1), 
+                auto.approval.delay = seconds(days = 1),
+                keywords = "survey, questionnaire",
+                qual.req = qreq) # this blocks past workers
+
+# create first HIT
+eq <- GenerateExternalQuestion("https://www.example.com/","400")
+hit <- CreateHIT(hit.type = hittype1$HITTypeId,
                  assignments = 9, # IMPORTANT THAT THIS IS <= 9
                  expiration = seconds(days = 4),
                  question = eq$string)
@@ -52,11 +63,13 @@ repeat {
     # check if enough assignments have been completed
     if(completed < total) {    
       # if not, create another HIT
-      hit <- CreateHIT(hit.type = hittype$HITTypeId,
-                       assignments = 9, # IMPORTANT THAT THIS IS <= 9
+      hit <- CreateHIT(hit.type = hittype2$HITTypeId,
+                       assignments = 9,
                        expiration = seconds(days = 4),
-                       qual.req = qreq, # this blocks past workers
                        question = eq$string)
+
+      # wait some time and check again
+      Sys.sleep(180)
     } else {
       # if total met, exit loop:
       break
@@ -68,10 +81,7 @@ repeat {
 }
 
 # get all assignments for all HITs as a data.frame
-## either from `allassigns`:
 m <- do.call("rbind", allassigns)
-## or, with another API call:
-m <- GetAssignments(hit.type = hittype$HITTypeId)
 ```
 
 This will run by itself until the total number of assignments is reached.
