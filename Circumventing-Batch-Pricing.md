@@ -16,11 +16,11 @@ qreq <- GenerateQualificationRequirement(qual1$QualificationTypeId, "Exists", ""
 # create first HIT
 eq <- GenerateExternalQuestion("https://www.example.com/","400")
 hittype <- RegisterHITType(title = "10 Question Survey",
-                description = "Complete a 10-question survey about news coverage and your opinions",
+                description = "Something something something",
                 reward = ".20", 
                 duration = seconds(hours = 1), 
                 auto.approval.delay = seconds(days = 1),
-                keywords = "survey, questionnaire, politics")
+                keywords = "survey, questionnaire")
 hit <- CreateHIT(hit.type = hittype$HITTypeId,
                  assignments = 9, # IMPORTANT THAT THIS IS <= 9
                  expiration = seconds(days = 4),
@@ -36,8 +36,10 @@ allassigns <- list()
 repeat {
   g <- GetHIT(hit$HITId, response.group = "HITAssignmentSummary", 
               verbose = FALSE)$HITs$NumberOfAssignmentsCompleted
+
+  # check if all 9 assignments have been completed
   if (as.numeric(g) == 9) {
-    # retrieve submitted assignments
+    # if yes, retrieve submitted assignments
     w <- length(a) + 1
     allassigns[[w]] <- GetAssignments(hit = hit$HITId)
     
@@ -46,6 +48,7 @@ repeat {
 
     # increment number of completed assignments
     completed <- completed + 9
+
     # check if enough assignments have been completed
     if(completed < total) {    
       # if not, create another HIT
@@ -55,10 +58,11 @@ repeat {
                        qual.req = qreq, # this blocks past workers
                        question = eq$string)
     } else {
-      # if total met, exit loop:      
+      # if total met, exit loop:
       break
     }
   } else {
+    # wait some time and check again
     Sys.sleep(30) # TIME (IN SECONDS) TO WAIT BETWEEN CHECKING FOR ASSIGNMENTS
   }
 }
