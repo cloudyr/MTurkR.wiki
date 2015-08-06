@@ -51,7 +51,7 @@ repeat {
   # check if all 9 assignments have been completed
   if (as.numeric(g) == 9) {
     # if yes, retrieve submitted assignments
-    w <- length(a) + 1
+    w <- length(allassigns) + 1
     allassigns[[w]] <- GetAssignments(hit = hit$HITId)
     
     # assign blocking qualification to workers who completed previous HIT
