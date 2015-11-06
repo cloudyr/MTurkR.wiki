@@ -5,6 +5,7 @@ Sometimes it is necessary to modify a HIT or set of HITs after they have already
 The MTurkR documentation includes the following example, which we'll walk through in detail. First, imagine that we've created a HITType and associated HIT using the following code:
 
 ```R
+# create the HITType
 hittype1 <- 
 RegisterHITType(title = "10 Question Survey",
                 description =
@@ -12,6 +13,7 @@ RegisterHITType(title = "10 Question Survey",
                 reward = ".20", 
                 duration = seconds(hours=1), 
                 keywords = "survey, questionnaire, politics")
+# create a HIT of this HITType
 a <- GenerateExternalQuestion("http://www.example.com/", "400")
 hit <- CreateHIT(hit.type = hittype1$HITTypeId, 
                  assignments = 1,
@@ -30,7 +32,9 @@ The HITType (available as a character string in `hittype1$HITTypeId[1]` or `hit$
 
 These properties are then applied to any HIT that we create using this HITType and all of them are shown to workers on the MTurk website.
 
-We can change any of these properties using the `ChangeHITType()` function from MTurkR. One way to do the change is to simply create a new HITType that has all the same properties as the first one, but changes whichever feature(s) is/are incorrect. For example, if we want to change the reward amount, we simply create an otherwise identical HITType with a higher reward ($0.45 instead of $0.20):
+We can change any of these properties using the `ChangeHITType()` function from MTurkR. Note, however, that we cannot simply swap out the value of one these properties for a new value, instead we need to create a new HITType that has all of the properties we want and an updated value for the property we want to change.
+
+One way to do the change is to simply create a new HITType that has all the same properties as the first one, but changes whichever feature(s) is/are incorrect. For example, if we want to change the reward amount, we simply create an otherwise identical HITType with a higher reward ($0.45 instead of $0.20):
 
 ```R
 hittype2 <- 
