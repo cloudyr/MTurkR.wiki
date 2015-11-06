@@ -65,7 +65,7 @@ It is also possible to change the HITType for all HITs associated with a given H
 
 ```R
 ChangeHITType(old.hit.type = hittype1$HITTypeId,
-              new.hit.type=hittype2$HITTypeId)
+              new.hit.type = hittype2$HITTypeId)
 ```
 
 This will use `SearchHITs()` to identify all current HITs associated with the old HITType and change them over to the new HITType. An `old.annotation` argument is also available that allows you to change the HITType of HITs according to their "RequesterAnnotation" field (e.g., [with HITs created as "batches" in the Requester User Interface](https://github.com/leeper/MTurkR/wiki/Batches)).
