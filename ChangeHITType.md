@@ -50,7 +50,14 @@ To change the HITType of our HIT, we simply call `ChangeHITType()` by specifying
 
 ```R
 ChangeHITType(hit = hit$HITId,
-              new.hit.type=hittype2$HITTypeId)
+              new.hit.type = hittype2$HITTypeId)
+```
+
+If you have the actual HITID and HITTypeId available (e.g., you didn't create the HITs in the current MTurkR session), you can just copy the values as character strings in lieu of the above:
+
+```R
+ChangeHITType(hit = "A4NDU3N56HSD3ME91DN3",
+              new.hit.type = "A93NEUWNEMWU3NNU2NDAOUICW8")
 ```
 
 We can also skip the independent step of creating the new HITType and simply specify all the HITType properties in the call to `ChangeHITType()`:
