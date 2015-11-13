@@ -2,6 +2,8 @@ In July 2015, Amazon [increased the price of MTurk HITs](https://requester.mturk
 
 The basic strategy will be to create a series of HITs, each of which (except for the first) has a QualificationRequirement that prevents workers who have done one of the previous HITs from completing an assignment. The example below implements this as a `repeat` loop in R that is fully self-contained. You may need to modify it for your purposes.
 
+Note, in particular, that this example uses [an "ExternalQuestion" setup](https://github.com/leeper/MTurkR/wiki/Surveys#externalquestion-method), which requires that your survey tool be able to post back to the MTurk ExternalSubmit URL correctly. If you're not sure if your tool can do that or are unable to configure it correctly, use the ["Link and Code"](https://github.com/leeper/MTurkR/wiki/Surveys#link-and-code-method) method for connecting MTurk to your off-site survey tool.
+
 ```R
 # set total number of desired assignments
 total <- 1000
