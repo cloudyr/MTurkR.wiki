@@ -1,4 +1,4 @@
-***Note: The Graphical User Interface is currently being refactored into [a separate R package](https://github.com/leeper/MTurkRGUI).***
+***Note: The Graphical User Interface is currently being refactored into [a separate R package called MTurkRGUI](https://github.com/leeper/MTurkRGUI).***
 
 MTurkR includes a lightweight graphical user interface to accomplish some of the tasks associated with managing HITs. Like the [simple, text-based wizard](Wizard Text Based), this tool is meant to help new users use Amazon Mechanical Turk at a more advanced level than what is available in the online Requester User Interface without the need for any command-line programming. Unlike the simple wizard, however, this tool is much more sophisticated and provides support for a number of additional operations.
 
@@ -9,8 +9,8 @@ Note: This wizard was created largely as an experiment in programming tcl/tk by 
 To open the wizard, simply open R and do the following:
 
 ```
-library("MTurkR")
-mturkr.wizard()
+library("MTurkRGUI")
+wizard()
 ```
 
 A small graphical window will open with several menus. The contents and functionality of those menus are described in the following sections.
