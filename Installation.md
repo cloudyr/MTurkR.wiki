@@ -7,13 +7,32 @@ install.packages("MTurkR")
 library("MTurkR")
 ```
 
-The latest development release can be installed from GitHub using [devtools](https://github.com/hadley/devtools):
+To install the Graphical User Interface:
 
 ```R
-# install.packages("devtools")
-library("devtools")
+install.packages("MTurkRGUI")
+library("MTurkRGUI")
+```
+
+The latest stable development releases of MTurkR and the GUI can be installed from the cloudyr drat repository:
+
+```R
+install.packages(c("MTurkR", "MTurkRGUI"), 
+                 repos = c(getOption("repos"), "http://cloudyr.github.io/drat"))
+```
+
+Potentially unstable releases can be installed directly from GitHub using **devtools**:
+
+```R
+# latest (not necessarily stable) version from GitHub
+if (!require("devtools")) {
+    install.packages("devtools")
+    library("devtools")
+}
+# Core package
 install_github("leeper/MTurkR")
-library("MTurkR")
+# GUI
+install_github("leeper/MTurkRGUI")
 ```
 
 Once installed, you will need to supply your AWS Access Key ID and Secret Key (your "keypair") to use the package. You can do this using system environment variables (e.g., by setting them up system-wide, [by incorporating them into the R startup procedures](http://stat.ethz.ch/R-manual/R-patched/library/base/html/Startup.html), in a .Renviron file in your working directory, or using the `Sys.setenv()` function). The values should be set as variables `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`, respectively. When MTurkR is loaded, these environment variables will automatically be retrieved.
