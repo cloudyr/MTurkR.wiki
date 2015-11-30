@@ -5,6 +5,12 @@ There are various things to consider when designing HITs, in order to make them 
 More soon...
 
 
+### Screen Size ###
+
+Most MTurk workers appear to complete HITs on laptop computers. While there is growing use of tablets and smartphones for the completion of online surveys more generally, it appears that workers continue to use relatively large screen devices. Here's a graph showing screen sizes for a sample of about 600 MTurk workers from November 2015, showing the width and height of their screens. The thickness of the lines indicates the prevalence of the screen size:
+
+![Imgur](http://i.imgur.com/Q6WvWno.png)
+
 ### Browser Features ###
 
 One of the most important considerations in designing a HIT is cross-browser and cross-platform functionality. Not all workers will be viewing the HIT in the same browser, using the same operating system, or on the same screen size as the one you used to post and test a HIT.
