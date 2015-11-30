@@ -11,6 +11,8 @@ Most MTurk workers appear to complete HITs on laptop computers. While there is g
 
 ![Imgur](http://i.imgur.com/Q6WvWno.png)
 
+If your HIT involves images, PDFs, etc. it may be valuable to consider how workers with different sized devices will be able to see your HIT. Keep in mind that HITs are also displayed to workers inside an HTML iframe, the height of which can be controlled when creating the HIT (e.g., if using an ExternalQuestion-style HIT). It may be appropriate to have content that is dynamically scaled to the worker's device.
+
 ### Browser Features ###
 
 One of the most important considerations in designing a HIT is cross-browser and cross-platform functionality. Not all workers will be viewing the HIT in the same browser, using the same operating system, or on the same screen size as the one you used to post and test a HIT.
