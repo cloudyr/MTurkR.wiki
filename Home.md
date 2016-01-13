@@ -57,6 +57,7 @@ This wiki is a source of documentation for developers and users who are working 
 
 * For help from workers, to advertise HITs/recruit workers, or see what MTurk workers are thinking and saying about MTurk visit:
   * [TurkerNation](http://www.turkernation.com/) (also [on Twitter](https://twitter.com/TurkerNational))
+  * [MTurk Crowd](http://www.mturkcrowd.com/)
   * [MTurk Forum](http://mturkforum.com/)
   * [MTurkWiki Forum](http://mturkwiki.net/forum/index.php)
   * [The MTurk subreddit](http://www.reddit.com/r/mturk) or [Hits Worth Turking For](http://www.reddit.com/r/HITsWorthTurkingFor/) (also [on Twitter](https://twitter.com/HWTurking4))
