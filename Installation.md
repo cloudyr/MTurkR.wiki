@@ -25,14 +25,13 @@ Potentially unstable releases can be installed directly from GitHub using **devt
 
 ```R
 # latest (not necessarily stable) version from GitHub
-if (!require("devtools")) {
-    install.packages("devtools")
-    library("devtools")
+if (!require("ghit")) {
+    install.packages("ghit")
 }
 # Core package
-install_github("leeper/MTurkR")
+ghit::install_github("leeper/MTurkR")
 # GUI
-install_github("leeper/MTurkRGUI")
+ghit::install_github("leeper/MTurkRGUI")
 ```
 
 Once installed, you will need to supply your AWS Access Key ID and Secret Key (your "keypair") to use the package. You can do this using system environment variables (e.g., by setting them up system-wide, [by incorporating them into the R startup procedures](http://stat.ethz.ch/R-manual/R-patched/library/base/html/Startup.html), in a .Renviron file in your working directory, or using the `Sys.setenv()` function). The values should be set as variables `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`, respectively. When MTurkR is loaded, these environment variables will automatically be retrieved.
