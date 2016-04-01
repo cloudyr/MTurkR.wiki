@@ -45,13 +45,17 @@ completed <- 0
 # list to store assignments into
 allassigns <- list()
 
+# Number of assignments per iteration
+# If >9, will get charged 40% instead of 20%!
+assignmentsPerBatch <- 9
+
 # start the loop
 repeat {
   g <- GetHIT(hit$HITId, response.group = "HITAssignmentSummary", 
               verbose = FALSE)$HITs$NumberOfAssignmentsCompleted
 
-  # check if all 9 assignments have been completed
-  if (as.numeric(g) == 9) {
+  # check if all assignmentsPerBatch have been completed
+  if (as.numeric(g) == assignmentsPerBatch) {
     # if yes, retrieve submitted assignments
     w <- length(allassigns) + 1
     allassigns[[w]] <- GetAssignments(hit = hit$HITId)
@@ -60,13 +64,16 @@ repeat {
     AssignQualification(qual$QualificationTypeId, allassigns[[w]]$WorkerId, verbose = FALSE)
 
     # increment number of completed assignments
-    completed <- completed + 9
+    completed <- completed + assignmentsPerBatch
+
+    # optionally display total assignments completed thus far
+    if getOption("MTurkR.verbose") message(paste("Total assignments completed: ", completed, "\n", sep=""))
 
     # check if enough assignments have been completed
     if(completed < total) {    
       # if not, create another HIT
       hit <- CreateHIT(hit.type = hittype2$HITTypeId,
-                       assignments = 9,
+                       assignments = assignmentsPerBatch,
                        expiration = seconds(days = 4),
                        question = eq$string)
 
