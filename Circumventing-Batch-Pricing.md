@@ -52,10 +52,10 @@ assignmentsPerBatch <- 9
 # start the loop
 repeat {
   g <- GetHIT(hit$HITId, response.group = "HITAssignmentSummary", 
-              verbose = FALSE)$HITs$NumberOfAssignmentsCompleted
+              verbose = FALSE)$HITs$NumberOfAssignmentsPending
 
   # check if all assignmentsPerBatch have been completed
-  if (as.numeric(g) == assignmentsPerBatch) {
+  if (as.numeric(g) == 0) {
     # if yes, retrieve submitted assignments
     w <- length(allassigns) + 1
     allassigns[[w]] <- GetAssignments(hit = hit$HITId)
