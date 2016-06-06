@@ -67,7 +67,9 @@ repeat {
     completed <- completed + assignmentsPerBatch
 
     # optionally display total assignments completed thus far
-    if getOption("MTurkR.verbose") message(paste("Total assignments completed: ", completed, "\n", sep=""))
+    if (getOption("MTurkR.verbose")) {
+      message(paste("Total assignments completed: ", completed, "\n", sep=""))
+    }
 
     # check if enough assignments have been completed
     if(completed < total) {    
