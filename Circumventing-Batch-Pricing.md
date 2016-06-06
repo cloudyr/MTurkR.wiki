@@ -13,7 +13,7 @@ qual <- CreateQualificationType(name="Already completed HIT",
           description="Already completed identical HIT before.",
           status = "Active")
 # generate "DoesNotExist" QualificationRequirement structure
-qreq <- GenerateQualificationRequirement(qual1$QualificationTypeId, "DoesNotExist", "")
+qreq <- GenerateQualificationRequirement(qual$QualificationTypeId, "DoesNotExist", "")
 
 # create HITType w/o qualification requirement
 hittype1 <- RegisterHITType(title = "10 Question Survey",
