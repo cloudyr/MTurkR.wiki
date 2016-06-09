@@ -29,9 +29,9 @@ if (!require("ghit")) {
     install.packages("ghit")
 }
 # Core package
-ghit::install_github("leeper/MTurkR")
+ghit::install_github("cloudyr/MTurkR")
 # GUI
-ghit::install_github("leeper/MTurkRGUI")
+ghit::install_github("cloudyr/MTurkRGUI")
 ```
 
 Once installed, you will need to supply your AWS Access Key ID and Secret Key (your "keypair") to use the package. You can do this using system environment variables (e.g., by setting them up system-wide, [by incorporating them into the R startup procedures](http://stat.ethz.ch/R-manual/R-patched/library/base/html/Startup.html), in a .Renviron file in your working directory, or using the `Sys.setenv()` function). The values should be set as variables `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`, respectively. When MTurkR is loaded, these environment variables will automatically be retrieved.
