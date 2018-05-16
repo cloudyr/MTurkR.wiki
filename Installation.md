@@ -25,16 +25,23 @@ Potentially unstable releases can be installed directly from GitHub using **devt
 
 ```R
 # latest (not necessarily stable) version from GitHub
-if (!require("ghit")) {
-    install.packages("ghit")
+if (!require("remotes")) {
+    install.packages("remotes")
 }
 # Core package
-ghit::install_github("cloudyr/MTurkR")
+remotes::install_github("cloudyr/MTurkR")
 # GUI
-ghit::install_github("cloudyr/MTurkRGUI")
+remotes::install_github("cloudyr/MTurkRGUI")
 ```
 
-Once installed, you will need to supply your AWS Access Key ID and Secret Key (your "keypair") to use the package. You can do this using system environment variables (e.g., by setting them up system-wide, [by incorporating them into the R startup procedures](http://stat.ethz.ch/R-manual/R-patched/library/base/html/Startup.html), in a .Renviron file in your working directory, or using the `Sys.setenv()` function). The values should be set as variables `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`, respectively. When MTurkR is loaded, these environment variables will automatically be retrieved.
+Once installed, you will need to supply your AWS Access Key ID and Secret Key (your "keypair") to use the package. You can do this using system environment variables (e.g., by setting them up system-wide, [by incorporating them into the R startup procedures](http://stat.ethz.ch/R-manual/R-patched/library/base/html/Startup.html), in a .Renviron file in your working directory, or using the `Sys.setenv()` function). The values should be set as variables `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`, respectively. When MTurkR is loaded, these environment variables will automatically be retrieved. 
+
+Using environment variables is preferred, but setting these in R is easy, for example:
+
+```R
+Sys.setenv(AWS_ACCESS_KEY_ID = "my-access-key")
+Sys.setenv(AWS_SECRET_ACCESS_KEY = "my-secret-access-key")
+```
 
 Your keypair can be generated on the [IAM Management Console](https://console.aws.amazon.com/iam/home?#security_credential) under the heading **Access Keys**. Note that you only have access to your secret key once. After it is generated, you need to save it in a secure location. New keypairs can be generated at any time if yours has been lost, stolen, or forgotten. In 2015, AWS also [announced support for IAM credentials](http://docs.aws.amazon.com/AWSMechTurk/latest/AWSMechanicalTurkGettingStartedGuide/SetUp.html), so users do not have to have root access to an AWS account. The implementation offers to IAM policies - `AmazonMechanicalTurkFullAccess` or `AmazonMechanicalTurkReadOnly` - meaning that you should be able to grant use of MTurk to collaborators without them being able to spend money (on HITs and bonuses). This is a major advance in the security features of the MTurk Requester API.
 
