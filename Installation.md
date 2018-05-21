@@ -34,7 +34,7 @@ remotes::install_github("cloudyr/MTurkR")
 remotes::install_github("cloudyr/MTurkRGUI")
 ```
 
-Once installed, you will need to supply your AWS Access Key ID and Secret Key (your "keypair") to use the package. You can do this using system environment variables (e.g., by setting them up system-wide, [by incorporating them into the R startup procedures](http://stat.ethz.ch/R-manual/R-patched/library/base/html/Startup.html), in a .Renviron file in your working directory, or using the `Sys.setenv()` function). The values should be set as variables `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`, respectively. When MTurkR is loaded, these environment variables will automatically be retrieved. 
+Once installed, you will need to [setup your AWS Account to work with MTurk](https://blog.mturk.com/tutorial-setting-up-your-aws-account-to-make-use-of-mturks-api-4e405b8fc8cb) and supply your AWS Access Key ID and Secret Key (your "keypair") to use the package. You can do this using system environment variables (e.g., by setting them up system-wide, [by incorporating them into the R startup procedures](http://stat.ethz.ch/R-manual/R-patched/library/base/html/Startup.html), in a .Renviron file in your working directory, or using the `Sys.setenv()` function). The values should be set as variables `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`, respectively. When MTurkR is loaded, these environment variables will automatically be retrieved. 
 
 Using environment variables is preferred, but setting these in R is easy, for example:
 
